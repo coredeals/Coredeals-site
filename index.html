@@ -68,7 +68,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       <img class="logo" src="logo.png" alt="COREDEALS Cory">
       <p>The earbuds, headphones and finds from my videos, all in one place. Tap any product to buy it on Amazon or straight from the brand.</p>
       <div class="ctas"><a class="btn b-yel" href="#shop">Shop my picks</a><a class="btn b-wht" href="https://www.amazon.com/shop/heycory">My Amazon storefront</a></div>
-      <div class="stats"><div><b data-n="7500">0</b><span>product videos</span></div><div><b data-n="896">0</b><span>products featured</span></div><div><b data-n="35">0</b><span>M views on one pair of earbuds</span></div></div>
+      <div class="stats"><div><b data-n="7500">0</b><span>product videos</span></div><div><b data-n="896">0</b><span>products featured</span></div><div><b data-n="35">0</b><span>views on one pair of earbuds</span></div></div>
     </div>
     <div class="orbit" aria-hidden="true">
       <div class="ring"></div>
@@ -97,11 +97,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .step .v small{font:500 15px Inter,sans-serif;color:#9FB3C1;margin-left:6px}
 .step .ctas{margin-top:20px}
 .intro h2{font-size:clamp(40px,7vw,80px)}.intro h2 span{color:var(--yel)}
-.mplate{display:none}
+.mplate{display:none}.mb{display:none}
 @media(max-width:800px){.story{padding:50px 0 40px}.story .wrap{grid-template-columns:1fr;gap:0;padding:0}.stage{display:none}
 .steps{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 10px;scrollbar-width:none}
 .step,.step.on{flex:0 0 82%;min-height:0;opacity:1;scroll-snap-align:center;background:#13293A;border-radius:26px;padding:18px;justify-content:flex-start}
-.step.intro{background:none;padding:18px 4px;justify-content:center}.intro h2{font-size:40px}
+.step.intro,.step.intro.on{flex:0 0 62%;background:none;padding:18px 4px;justify-content:center}.dk{display:none}.mb{display:inline!important}.intro h2{font-size:40px}
 .mplate{display:grid;place-items:center;aspect-ratio:16/10;border-radius:18px;margin-bottom:14px}.mplate svg{width:46%}
 .step h2{font-size:30px;margin:4px 0 6px}.step p{font-size:15px;margin-bottom:10px}.step .v{font-size:24px}.step .ctas{margin-top:12px}.step .btn{min-height:44px;font-size:14px;padding:0 16px}}
 </style>
@@ -301,7 +301,7 @@ const S=[
 {k:'Gym pick',n:'Go Sport+',b:'JLab',d:'Workout earbuds with the charging case built in. Sweat, lift, repeat.',v:'15.0M',i:'sport',bg:'#F4EB50',c:['#0B1F2E','#0E96CF'],q:'JLab Go Sport+ True Wireless Workout Earbuds'}
 ];
 const steps=document.getElementById('steps');
-steps.innerHTML=`<div class="step intro on" data-s="-1"><h2>Earbuds that <span>actually sell.</span></h2><p>Millions of you watched these. Scroll through my top earbuds.</p></div>`+S.map((s,i)=>`<div class="step" data-s="${i}"><div class="mplate" style="background:${s.bg}">${I[s.i](s.c)}</div><span class="k">${esc(s.k)} · ${esc(s.b)}</span><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><div class="v">${esc(s.v)}<small>views on my videos</small></div><div class="ctas"><a class="btn b-yel" href="${amz(s.q)}">Buy on Amazon</a>${BRAND[s.b]?`<a class="btn b-wht" href="${BRAND[s.b]}">Buy from ${esc(s.b)}</a>`:''}</div></div>`).join('');
+steps.innerHTML=`<div class="step intro on" data-s="-1"><h2>Earbuds that <span>actually sell.</span></h2><p>Millions of you watched these. <span class="dk">Scroll</span><span class="mb">Swipe</span> through my top earbuds.</p></div>`+S.map((s,i)=>`<div class="step" data-s="${i}"><div class="mplate" style="background:${s.bg}">${I[s.i](s.c)}</div><span class="k">${esc(s.k)} · ${esc(s.b)}</span><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><div class="v">${esc(s.v)}<small>views on my videos</small></div><div class="ctas"><a class="btn b-yel" href="${amz(s.q)}">Buy on Amazon</a>${BRAND[s.b]?`<a class="btn b-wht" href="${BRAND[s.b]}">Buy from ${esc(s.b)}</a>`:''}</div></div>`).join('');
 const plate=document.getElementById('plate'),lbl=document.getElementById('plateLbl');
 const show=i=>{const s=S[Math.max(0,i)];plate.style.background=s.bg;plate.innerHTML='<div class="glow"></div>'+I[s.i](s.c);const svg=plate.querySelector('svg');svg.style.transform='scale(.7) rotate(-20deg)';requestAnimationFrame(()=>requestAnimationFrame(()=>svg.style.transform='none'));lbl.textContent=i<0?'Top earbuds':s.b+' '+s.n};
 show(-1);
