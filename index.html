@@ -108,6 +108,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .p .buy a{flex:1;min-height:44px;font-size:14px;padding:0 12px;white-space:nowrap}
 .b-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .empty{color:var(--mute);padding:30px 0;display:none}
+.bgroup{margin-top:34px}.bhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:10px}.bhead h3{font-size:clamp(26px,3.5vw,34px)}.bhead span{color:var(--mute);font-size:14px}.bhead a{margin-left:auto;color:var(--blue);font:700 14px Outfit,sans-serif;text-decoration:none}
 .more{margin-top:30px;display:flex;justify-content:center}
 @media(max-width:640px){.shop{padding:50px 0}.shop .lede{font-size:16px;margin-bottom:12px}.bar{top:60px;gap:8px;padding:8px 0}.search input{height:42px}
 .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.p{border-radius:18px}.p:hover{transform:none}
@@ -117,13 +118,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 </style>
 <section class="shop" id="shop">
   <div class="wrap">
-    <h2 class="rv">Shop my picks</h2>
-    <p class="lede rv">The products that did the most numbers on my page. Buy on Amazon, or straight from the brand where I have a deal.</p>
+    <h2 class="rv">Shop by brand</h2>
+    <p class="lede rv">The tech brands I actually rep and test on camera. Tap a brand, or search for what you need.</p>
     <div class="bar">
-      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search earbuds, gym, speaker…" aria-label="Search products"></label>
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search a product or type (earbuds, gym, ANC)…" aria-label="Search products"></label>
       <div class="chips" id="chips"></div>
     </div>
-    <div class="pgrid" id="grid"></div>
+    <div id="grid"></div>
     <p class="empty" id="empty">Nothing matches that yet. Check my Amazon storefront for everything else.</p>
     <div class="more"><a class="btn b-blue" href="https://www.amazon.com/shop/heycory">See everything on my Amazon storefront</a></div>
   </div>
@@ -212,55 +213,63 @@ const TONES=[['#F4EB50','#0E96CF','#0E96CF'],['#0E96CF','#ffffff','#F4EB50'],['#
 const art=(icon,t)=>{const T=TONES[t%4];return I[icon]([T[2],T[1]])};
 
 const PH={"JBuds Mini": "jbuds-mini", "Go Air Pop+": "go-air-pop-plus", "Go Pop ANC": "go-pop-anc", "JBuds Mini ANC": "jbuds-mini-anc", "Go Pop+ 2-Pack": "go-pop-plus-2pack", "Go Pods ANC": "go-pods-anc", "Go Air Tones": "go-air-tones", "Go Sport+": "go-sport-plus", "JBuds Sport ANC 4": "jbuds-sport-anc-4", "Flex Open": "flex-open", "JBuds Lux ANC": "jbuds-lux-anc", "Studio 2": "studio-2", "Pop Party": "pop-party", "Go Party": "go-party", "Push 540 Open": "push-540-open", "Crusher 540 Active": "crusher-540-active", "Crusher 720": "crusher-720", "Crusher 1080 ANC": "crusher-1080-anc", "Crusher ANC 2": "crusher-anc-2", "Icon 180": "icon-180"};
-const F={top:'Top earbuds',bud:'Budget picks',gym:'Gym',head:'Headphones',spk:'Speakers',tech:'Phone & tech',crt:'Creator gear',cfy:'Comfy & finds'};
+const F={};
 const P=[
-['JBuds Mini','JLab','bud','Earbuds so small the case clips on your keys. Multipoint Bluetooth.','25.3M','top bud','JLab JBuds Mini True Wireless Earbuds'],
-['Go Air Pop+','JLab','bud','Ultra-light earbuds with 35+ hours of playtime.','35.9M','top bud','JLab Go Air Pop+ True Wireless Earbuds'],
-['Go Pop ANC','JLab','bud','Noise cancelling earbuds with dual connect.','29.9M','top bud','JLab Go Pop ANC True Wireless Earbuds'],
-['JBuds Mini ANC','JLab','bud','Tiny earbuds with noise cancelling and Apple Find My.','17.5M','top','JLab JBuds Mini ANC Jelle True Wireless Earbuds'],
-['Method 540 ANC','Skullcandy','bud','Noise cancelling earbuds with sound by Bose.','4.0M','top','Skullcandy Method 540 ANC Wireless Earbuds'],
-['Method 360 ANC','Skullcandy','bud','Noise cancelling earbuds with sound by Bose.','4.7M','top','Skullcandy Method 360 ANC Wireless Earbuds'],
-['Nothing Ear (3)','Nothing','bud','Hybrid noise cancelling with a built-in Super Mic.','','top','Nothing Ear (3) Wireless Earbuds'],
-['CMF Ear (3a)','CMF by Nothing','bud','Hybrid noise cancelling with Hi-Res audio.','','top','CMF by Nothing Ear (3a) Noise Cancelling Earbuds'],
-['Go Pop+ 2-Pack','JLab','bud','Two pairs, 35+ hours each. One for you, one to gift.','26.8M','bud','JLab Go Pop+ Bluetooth Earbuds 2 Pack'],
-['Go Pods ANC','JLab','bud','Stem-style earbuds with noise cancelling.','14.1M','bud','JLab Go Pods ANC True Wireless Earbuds'],
-['Go Air Tones','JLab','bud','Auto on and connect with touch controls.','','bud','JLab Go Air Tones True Wireless Earbuds'],
-['Dime 360','Skullcandy','bud','Secure-fit true wireless earbuds.','','bud','Skullcandy Dime 360 True Wireless Earbuds'],
-['Go Sport+','JLab','sport','Workout earbuds with an integrated charging case.','15.0M','gym bud','JLab Go Sport+ True Wireless Workout Earbuds'],
-['JBuds Sport ANC 4','JLab','sport','Earhook fit, sweatproof, 60+ hour battery.','13.8M','gym','JLab JBuds Sport ANC 4 True Wireless Earbuds'],
-['Flex Open','JLab','sport','Clip-on open-ear earbuds so you can hear around you.','20.8M','gym','JLab Flex Open Ear Earbuds'],
-['Push 720 Open','Skullcandy','sport','Clip-on open-ear earbuds built to stay put.','2.1M','gym','Skullcandy Push 720 Open Wireless Open-Ear Earbuds'],
-['Push 540 Open','Skullcandy','sport','Open-ear earbuds for runs and lifts.','','gym','Skullcandy Push 540 Open Wireless Open-Ear Earbuds'],
-['OpenFit Air','SHOKZ','sport','Open-ear, water resistant, secure fit.','1.4M','gym','SHOKZ OpenFit Air Open-Ear Headphones'],
-['OpenDots 2','SHOKZ','sport','Clip-on open-ear with Dolby audio and 3-mic calls.','1.0M','gym','SHOKZ OpenDots 2 Open-Ear Clip-On Earbuds'],
-['OpenRun Pro 2 Mini','SHOKZ','sport','Bone conduction sport headphones.','','gym','SHOKZ OpenRun Pro 2 Mini Bone Conduction'],
-['Crusher 540 Active','Skullcandy','head','Sensory bass you can actually feel.','4.3M','head gym','Skullcandy Crusher 540 Active Wireless Headphones'],
-['Crusher 720','Skullcandy','head','THX spatial audio and a 65-hour battery.','1.1M','head','Skullcandy Crusher 720 Wireless Headphones'],
-['Crusher 1080 ANC','Skullcandy','head','Noise cancelling headphones with sound by Bose.','','head','Skullcandy Crusher 1080 ANC Headphones'],
-['Crusher ANC 2','Skullcandy','head','Noise cancelling with Crusher bass.','','head','Skullcandy Crusher ANC 2 Noise Cancelling Headphones'],
-['Icon 180','Skullcandy','head','On-ear headphones with a 50-hour battery.','2.7M','head','Skullcandy Icon 180 Wireless On-Ear Headphones'],
-['Headphone (1)','Nothing','head','Hybrid noise cancelling over-ears.','','head','Nothing Headphone (1) Noise Cancelling Headphones'],
-['Headphone (a)','Nothing','head','Adaptive noise cancelling over-ears.','','head','Nothing Headphone (a) Noise Cancelling Headphones'],
-['JBuds Lux ANC','JLab','head','Over-ear noise cancelling headphones.','','head','JLab JBuds Lux ANC Wireless Over-Ear Headphones'],
-['Studio 2','JLab','head','On-ear headphones, 45+ hours, deep bass.','16.3M','head bud','JLab Studio 2 Wireless On-Ear Headphones'],
-['Pop Party','JLab','speaker','Ultra-portable, waterproof, with RGB lights.','18.6M','spk bud','JLab Pop Party Portable Bluetooth Speaker'],
-['Go Party','JLab','speaker','Waterproof party speaker with RGB lights.','','spk','JLab Go Party Portable Bluetooth Speaker'],
-['GEARit 40W Speaker','GEARit','speaker','40 watts, waterproof, deep bass.','0.8M','spk','GEARit 40W Loud Portable Bluetooth Speaker Waterproof'],
-['Bumpboxx Ultra Plus','Bumpboxx','speaker','Retro boombox with Bluetooth.','','spk','Bumpboxx Bluetooth Boombox Ultra Plus'],
-['Nano Power Bank','Anker','power','Magnetic Qi2 15W wireless charging, 5,000mAh.','0.5M','tech','Anker Nano Magnetic Power Bank 5000mAh Qi2'],
-['ORICO Power Bank','ORICO','power','5,000mAh with a built-in USB-C cable.','1.1M','tech','ORICO 5000mAh Portable Charger Built-in USB-C Cable'],
-['Ridge iPhone Case','Ridge','phone','8ft drop protection, MagSafe compatible.','0.9M','tech','Ridge iPhone Case MagSafe'],
-['Kick-Out Grip','PopSockets','phone','MagSafe grip that flips into a kickstand.','','tech','PopSockets Kick-Out Grip with MagSafe'],
-['Mobi Fold Mouse','Logitech','tech','Foldable travel mouse with quiet clicks.','1.6M','tech','Logitech Mobi Fold Foldable Wireless Mouse'],
-['Q7 Pocket Camera','W&O','cam','2.5K video with a 180° rotating lens.','1.3M','crt','W & O Q7 Portable 2.5K Video Recorder Camera'],
-['Xtra Muse','Xtra','cam','1-inch sensor 4K vlogging camera with a gimbal.','','crt','Xtra Muse Vlogging Camera'],
-['Voice Amplifier','PRUNUS','mic','Portable headset mic and speaker.','4.6M','crt','PRUNUS Portable Voice Amplifier with Microphone Headset'],
-['Selfie Stick Tripod','K&F Concept','cam','60cm selfie stick that turns into a tripod.','','crt','K&F Concept 60cm Selfie Stick Tripod'],
-['Boxer Briefs 6-Pack','PSD','style','Soft cotton boxer briefs.','1.2M','cfy','PSD Mens Boxer Brief 6 Pack'],
-['Shearling Slippers','Project Cloud','style','Genuine leather and shearling.','','cfy','Project Cloud Mens Slippers Genuine Leather Shearling'],
-['Ultra Slim Wallet','Thread','style','Vertical card sleeve wallet.','','cfy','Thread Wallets Ultra Slim Vertical Wallet'],
-['Nugget Ice Maker','Silonn','home','Countertop chewable pellet ice.','','cfy','Silonn Nugget Ice Maker Countertop'],
-['Cold Brew Concentrate','Javvy','home','Cold brew coffee concentrate.','','cfy','Javvy Cold Brew Coffee Concentrate']
+['JBuds Mini','JLab','bud','Earbuds so small the case clips on your keys. Multipoint Bluetooth.','25.3M','earbuds budget','JLab JBuds Mini True Wireless Earbuds'],
+['Go Air Pop+','JLab','bud','Ultra-light earbuds with 35+ hours of playtime.','35.9M','earbuds budget','JLab Go Air Pop+ True Wireless Earbuds'],
+['Go Pop ANC','JLab','bud','Noise cancelling earbuds with dual connect.','29.9M','earbuds anc','JLab Go Pop ANC True Wireless Earbuds'],
+['JBuds Mini ANC','JLab','bud','Tiny earbuds with noise cancelling and Apple Find My.','17.5M','earbuds anc','JLab JBuds Mini ANC Jelle True Wireless Earbuds'],
+['Go Pop+ 2-Pack','JLab','bud','Two pairs, 35+ hours each. One for you, one to gift.','26.8M','earbuds budget gift','JLab Go Pop+ Bluetooth Earbuds 2 Pack'],
+['Go Sport+','JLab','sport','Workout earbuds with an integrated charging case.','15.0M','earbuds gym workout','JLab Go Sport+ True Wireless Workout Earbuds'],
+['JBuds Sport ANC 4','JLab','sport','Earhook fit, sweatproof, 60+ hour battery.','13.8M','earbuds gym workout anc','JLab JBuds Sport ANC 4 True Wireless Earbuds'],
+['Flex Open','JLab','sport','Clip-on open-ear earbuds so you can hear around you.','20.8M','earbuds open ear gym','JLab Flex Open Ear Earbuds'],
+['Go Pods ANC','JLab','bud','Stem-style earbuds with noise cancelling.','14.1M','earbuds anc','JLab Go Pods ANC True Wireless Earbuds'],
+['Go Air Tones','JLab','bud','Auto on and connect with touch controls.','','earbuds budget','JLab Go Air Tones True Wireless Earbuds'],
+['Studio 2','JLab','head','On-ear headphones, 45+ hours, deep bass.','16.3M','headphones','JLab Studio 2 Wireless On-Ear Headphones'],
+['JBuds Lux ANC','JLab','head','Over-ear noise cancelling headphones.','','headphones anc','JLab JBuds Lux ANC Wireless Over-Ear Headphones'],
+['Pop Party','JLab','speaker','Ultra-portable, waterproof, with RGB lights.','18.6M','speaker','JLab Pop Party Portable Bluetooth Speaker'],
+['Go Party','JLab','speaker','Waterproof party speaker with RGB lights.','','speaker','JLab Go Party Portable Bluetooth Speaker'],
+['Method 540 ANC','Skullcandy','bud','Noise cancelling earbuds with sound by Bose.','4.0M','earbuds anc','Skullcandy Method 540 ANC Wireless Earbuds'],
+['Method 360 ANC','Skullcandy','bud','Noise cancelling earbuds with sound by Bose.','4.7M','earbuds anc','Skullcandy Method 360 ANC Wireless Earbuds'],
+['Dime 360','Skullcandy','bud','Secure-fit true wireless earbuds.','','earbuds budget','Skullcandy Dime 360 True Wireless Earbuds'],
+['Push 720 Open','Skullcandy','sport','Clip-on open-ear earbuds built to stay put.','2.1M','earbuds open ear gym','Skullcandy Push 720 Open Wireless Open-Ear Earbuds'],
+['Push 540 Open','Skullcandy','sport','Open-ear earbuds for runs and lifts.','','earbuds open ear gym','Skullcandy Push 540 Open Wireless Open-Ear Earbuds'],
+['Crusher 540 Active','Skullcandy','head','Sensory bass you can actually feel.','4.3M','headphones bass gym','Skullcandy Crusher 540 Active Wireless Headphones'],
+['Crusher 720','Skullcandy','head','THX spatial audio and a 65-hour battery.','1.1M','headphones bass','Skullcandy Crusher 720 Wireless Headphones'],
+['Crusher 1080 ANC','Skullcandy','head','Noise cancelling headphones with sound by Bose.','','headphones anc','Skullcandy Crusher 1080 ANC Headphones'],
+['Crusher ANC 2','Skullcandy','head','Noise cancelling with Crusher bass.','','headphones anc bass','Skullcandy Crusher ANC 2 Noise Cancelling Headphones'],
+['Crusher Evo','Skullcandy','head','Multi-sensory bass headphones.','','headphones bass','Skullcandy Crusher Evo Wireless Headphones'],
+['Hesh 540 ANC','Skullcandy','head','Noise cancelling over-ears.','','headphones anc','Skullcandy Hesh 540 ANC Noise Cancelling Headphones'],
+['Icon 180','Skullcandy','head','On-ear headphones with a 50-hour battery.','2.7M','headphones','Skullcandy Icon 180 Wireless On-Ear Headphones'],
+['OpenFit Air','SHOKZ','sport','Open-ear, water resistant, secure fit.','1.4M','earbuds open ear gym','SHOKZ OpenFit Air Open-Ear Headphones'],
+['OpenFit 2+','SHOKZ','sport','Open-ear with Dolby audio and wireless charging.','','earbuds open ear gym','SHOKZ OpenFit 2+ Open-Ear Earbuds'],
+['OpenDots 2','SHOKZ','sport','Clip-on open-ear with Dolby audio and 3-mic calls.','1.0M','earbuds open ear clip','SHOKZ OpenDots 2 Open-Ear Clip-On Earbuds'],
+['OpenDots Air','SHOKZ','sport','Lightweight clip-on open-ear earbuds.','','earbuds open ear clip','SHOKZ OpenDots Air Open-Ear Clip-On Earbuds'],
+['OpenRun Pro 2 Mini','SHOKZ','sport','Bone conduction sport headphones.','','headphones gym running','SHOKZ OpenRun Pro 2 Mini Bone Conduction'],
+['Ear (3)','Nothing','bud','Hybrid noise cancelling with a built-in Super Mic.','','earbuds anc','Nothing Ear (3) Wireless Earbuds'],
+['Ear (3a)','Nothing','bud','CMF by Nothing. Hybrid noise cancelling with Hi-Res audio.','','earbuds anc','CMF by Nothing Ear (3a) Noise Cancelling Earbuds'],
+['Ear (a)','Nothing','bud','Wireless earbuds with ChatGPT built in.','','earbuds','Nothing Ear (a) Wireless Earbuds'],
+['Headphone (1)','Nothing','head','Hybrid noise cancelling over-ears.','','headphones anc','Nothing Headphone (1) Noise Cancelling Headphones'],
+['Headphone (a)','Nothing','head','Adaptive noise cancelling over-ears.','','headphones anc','Nothing Headphone (a) Noise Cancelling Headphones'],
+['Headphone Pro','Nothing','head','CMF by Nothing. Modular over-ear headphones.','','headphones','CMF Headphone Pro Wireless Over-Ear Headphones'],
+['Phone (4a) Pro','Nothing','phone','The see-through Android phone.','2.4M','phone','Nothing Phone (4a) Pro'],
+['Go 5','JBL','speaker','Ultra-portable speaker, IP68 waterproof and drop-proof.','','speaker','JBL Go 5 Portable Waterproof Speaker'],
+['Flip 7','JBL','speaker','Portable speaker, waterproof and drop-proof.','','speaker','JBL Flip 7 Portable Bluetooth Speaker'],
+['Live 780NC','JBL','head','Over-ear noise cancelling headphones.','','headphones anc','JBL Live 780NC Wireless Over-Ear Noise Cancelling Headphones'],
+['Tune 530BT','JBL','head','Wireless on-ear headphones.','','headphones budget','JBL Tune 530BT Wireless On-Ear Headphones'],
+['Major V','Marshall','head','Iconic on-ear Bluetooth headphones.','','headphones','Marshall Major V Wireless On-Ear Headphones'],
+['Inspire XC1','Baseus','sport','Clip-on open-ear earbuds with sound by Bose.','','earbuds open ear clip','Baseus Inspire XC1 Open Ear Clip-On Earbuds'],
+['Nano Power Bank','Anker','power','Magnetic Qi2 15W wireless charging, 5,000mAh.','0.5M','charger power bank','Anker Nano Magnetic Power Bank 5000mAh Qi2'],
+['iPhone Case','Ridge','phone','8ft drop protection, MagSafe compatible.','0.9M','case phone','Ridge iPhone Case MagSafe'],
+['Kick-Out Grip','PopSockets','phone','MagSafe grip that flips into a kickstand.','','phone grip','PopSockets Kick-Out Grip with MagSafe'],
+['MagSafe Grip','PopSockets','phone','Magnetic phone grip and holder.','','phone grip','PopSockets Phone Grip for MagSafe'],
+['AirPods Case','ESR','tech','MagSafe case for AirPods 4 and 5.','','case airpods','ESR AirPods 5 4 Case MagSafe'],
+['iPad Keyboard Case','ESR','tech','Ultra-light iPad case with keyboard.','','ipad keyboard case','ESR iPad A16 Case with Keyboard'],
+['Mobi Fold Mouse','Logitech','tech','Foldable travel mouse with quiet clicks.','1.6M','mouse','Logitech Mobi Fold Foldable Wireless Mouse'],
+['Watch Screen Protector','MAGIC JOHN','tech','Ceramic Apple Watch screen protector, 2-pack.','','apple watch','MAGIC JOHN Apple Watch Ceramic Screen Protector'],
+['Edge Pro','Xtra','cam','4K/60fps action camera with a 1/1.3" sensor.','','camera','Xtra Edge Pro Action Camera'],
+['Edge','Xtra','cam','4K action camera with a 1/1.3" sensor.','','camera','Xtra Edge Action Camera'],
+['Muse','Xtra','cam','1-inch sensor 4K vlogging camera with a gimbal.','','camera vlog','Xtra Muse Vlogging Camera']
 ];
 
 // Hero art
@@ -269,13 +278,16 @@ document.querySelectorAll('.sat').forEach((s,i)=>{const n=s.dataset.i;s.innerHTM
 
 // Shop
 let filt='all';
+const BR=[...new Set(P.map(p=>p[1]))];
 const chips=document.getElementById('chips');
-chips.innerHTML=`<button class="on" data-f="all">All</button>`+Object.entries(F).map(([k,v])=>`<button data-f="${k}">${esc(v)}</button>`).join('');
+chips.innerHTML=`<button class="on" data-f="all">All brands</button>`+BR.map(b=>`<button data-f="${esc(b)}">${esc(b)}</button>`).join('');
 const grid=document.getElementById('grid'),qi=document.getElementById('q'),empty=document.getElementById('empty');
-const render=()=>{const q=qi.value.trim().toLowerCase();const list=P.map((p,i)=>[p,i]).filter(([p])=>(filt==='all'||p[5].split(' ').includes(filt))&&(!q||(p.join(' ')+' '+p[5].split(' ').map(k=>F[k]).join(' ')).toLowerCase().includes(q)));
-grid.innerHTML=list.map(([p,i])=>{const T=TONES[i%4];const ph=PH[p[0]];return `<article class="p rv"><div class="img${ph?' ph':''}" style="background:${ph?'#fff':T[0]}">${p[4]?`<span class="views">${esc(p[4])} views</span>`:''}${ph?`<img src="img/${ph}.jpg" alt="${esc(p[1]+' '+p[0])}" loading="lazy">`:art(p[2],i)}</div><div class="body"><span class="br">${esc(p[1])}</span><h3>${esc(p[0])}</h3><p>${esc(p[3])}</p><div class="buy"><a class="btn b-blue" href="${amz(p[6])}">Amazon</a>${BRAND[p[1]]?`<a class="btn b-line" href="${BRAND[p[1]]}">${esc(p[1])}</a>`:''}</div></div></article>`}).join('');
-empty.style.display=list.length?'none':'block';grid.querySelectorAll('.rv').forEach((el,k)=>{el.style.transitionDelay=Math.min(k,8)*50+'ms';ro.observe(el)})};
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;chips.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
+const cardP=(p,i)=>{const T=TONES[i%4];const ph=PH[p[0]];return `<article class="p rv"><div class="img${ph?' ph':''}" style="background:${ph?'#fff':T[0]}">${p[4]?`<span class="views">${esc(p[4])} views</span>`:''}${ph?`<img src="img/${ph}.jpg" alt="${esc(p[1]+' '+p[0])}" loading="lazy">`:art(p[2],i)}</div><div class="body"><span class="br">${esc(p[1])}</span><h3>${esc(p[0])}</h3><p>${esc(p[3])}</p><div class="buy"><a class="btn b-blue" href="${amz(p[6])}">Amazon</a>${BRAND[p[1]]?`<a class="btn b-line" href="${BRAND[p[1]]}">${esc(p[1])}</a>`:''}</div></div></article>`};
+const render=()=>{const q=qi.value.trim().toLowerCase();const list=P.map((p,i)=>[p,i]).filter(([p])=>(filt==='all'||p[1]===filt)&&(!q||p.join(' ').toLowerCase().includes(q)));
+const groups=BR.map(b=>[b,list.filter(([p])=>p[1]===b)]).filter(g=>g[1].length);
+grid.innerHTML=groups.map(([b,items])=>`<div class="bgroup"><div class="bhead"><h3>${esc(b)}</h3><span>${items.length} pick${items.length>1?'s':''}</span>${BRAND[b]?`<a href="${BRAND[b]}">Shop ${esc(b)} direct</a>`:''}</div><div class="pgrid">${items.map(([p,i])=>cardP(p,i)).join('')}</div></div>`).join('');
+empty.style.display=list.length?'none':'block';grid.querySelectorAll('.rv').forEach((el,k)=>{el.style.transitionDelay=Math.min(k%8,8)*50+'ms';ro.observe(el)})};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;chips.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render();document.getElementById('shop').scrollIntoView({behavior:'smooth'})});
 qi.addEventListener('input',render);
 
 // Brands, tools, socials
