@@ -59,7 +59,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 </style>
 <header class="top" id="top"><div class="wrap">
   <img class="mini" src="logo.png" alt="COREDEALS">
-  <nav><a href="#earbuds">Earbuds</a><a href="#shop">Shop</a><a class="opt" href="#brands">Brands</a><a class="opt" href="#tools">Tools</a><a href="#connect">Connect</a></nav>
+  <nav><a href="#shop">Shop</a><a class="opt" href="#brands">Brands</a><a class="opt" href="#tools">Tools</a><a href="#connect">Connect</a></nav>
 </div></header>
 <section class="hero">
   <svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
@@ -79,38 +79,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   <div class="cue">Scroll</div>
 </section>
 
-<style>
-.story{background:var(--navy);color:#fff}
-.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
-.stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.plate{width:min(100%,460px);aspect-ratio:1;border-radius:40px;display:grid;place-items:center;transition:background .6s;position:relative;overflow:hidden}
-.plate svg,.plate .ph{width:70%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.plate .ph{aspect-ratio:1;background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.25);position:relative;z-index:1}.plate .ph img{width:100%;height:100%;object-fit:contain}
-.plate .glow{position:absolute;inset:auto -20% -40% -20%;height:70%;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent);pointer-events:none}
-.stage .lbl{margin-top:18px;font:700 15px Outfit,sans-serif;color:var(--yel)}
-.steps{padding:30vh 0}
-.step{min-height:80vh;display:flex;flex-direction:column;justify-content:center;opacity:.3;transition:opacity .5s}
-.step.on{opacity:1}
-.step .k{font:700 14px Outfit,sans-serif;color:var(--yel)}
-.step h2{font-size:clamp(36px,6vw,64px);margin:8px 0 12px}
-.step p{color:#C9D8E2;font-size:18px;max-width:36ch;margin:0 0 20px}
-.step .v{font:800 clamp(28px,4vw,40px) Outfit,sans-serif}
-.step .v small{font:500 15px Inter,sans-serif;color:#9FB3C1;margin-left:6px}
-.step .ctas{margin-top:20px}
-.intro h2{font-size:clamp(40px,7vw,80px)}.intro h2 span{color:var(--yel)}
-.mplate{display:none}.mb{display:none}
-@media(max-width:800px){.story{padding:50px 0 40px}.story .wrap{grid-template-columns:1fr;gap:0;padding:0}.stage{display:none}
-.steps{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 10px;scrollbar-width:none}
-.step,.step.on{flex:0 0 82%;min-height:0;opacity:1;scroll-snap-align:center;background:#13293A;border-radius:26px;padding:18px;justify-content:flex-start}
-.step.intro,.step.intro.on{flex:0 0 62%;background:none;padding:18px 4px;justify-content:center}.dk{display:none}.mb{display:inline!important}.intro h2{font-size:40px}
-.mplate{display:grid;place-items:center;aspect-ratio:16/10;border-radius:18px;margin-bottom:14px}.mplate svg{width:46%}.mplate img{height:84%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:16px}
-.step h2{font-size:30px;margin:4px 0 6px}.step p{font-size:15px;margin-bottom:10px}.step .v{font-size:24px}.step .ctas{margin-top:12px}.step .btn{min-height:44px;font-size:14px;padding:0 16px}}
-</style>
-<section class="story" id="earbuds">
-  <div class="wrap">
-    <div class="stage"><div class="plate" id="plate"><div class="glow"></div></div><div class="lbl" id="plateLbl"></div></div>
-    <div class="steps" id="steps"></div>
-  </div>
-</section>
+
+
 
 <style>
 .shop{padding:90px 0 70px}
@@ -293,23 +263,6 @@ const P=[
 // Hero art
 document.getElementById('heroIcon').innerHTML=I.bud(['#0B1F2E','#0E96CF']);
 document.querySelectorAll('.sat').forEach((s,i)=>{const n=s.dataset.i;s.innerHTML=n==='sportw'?I.sport(['#fff','#0E96CF']):I[n](i===1?['#0E96CF','#0B1F2E']:['#0B1F2E','#fff'])});
-
-// Story
-const S=[
-{k:'Most watched',n:'Go Air Pop+',b:'JLab',d:'Ultra-light, 35+ hours of playtime, and the price makes it an easy yes. My most viewed earbuds, period.',v:'35.9M',i:'bud',bg:'#F4EB50',c:['#0E96CF','#0B1F2E'],q:'JLab Go Air Pop+ True Wireless Earbuds'},
-{k:'Top seller',n:'JBuds Mini',b:'JLab',d:'So small the case clips on your keys. My best-selling product of all time.',v:'25.3M',i:'bud',bg:'#0E96CF',c:['#F4EB50','#fff'],q:'JLab JBuds Mini True Wireless Earbuds'},
-{k:'Noise cancelling',n:'Go Pop ANC',b:'JLab',d:'Noise cancelling plus dual connect, in a pocket-size case.',v:'29.9M',i:'bud',bg:'#ffffff',c:['#0E96CF','#0B1F2E'],q:'JLab Go Pop ANC True Wireless Earbuds'},
-{k:'Find My built in',n:'JBuds Mini ANC',b:'JLab',d:'The tiny JBuds Mini with noise cancelling added, plus Apple Find My so you never lose them.',v:'17.5M',i:'bud',bg:'#13293A',c:['#F4EB50','#0E96CF'],q:'JLab JBuds Mini ANC Jelle True Wireless Earbuds'},
-{k:'Gym pick',n:'Go Sport+',b:'JLab',d:'Workout earbuds with the charging case built in. Sweat, lift, repeat.',v:'15.0M',i:'sport',bg:'#F4EB50',c:['#0B1F2E','#0E96CF'],q:'JLab Go Sport+ True Wireless Workout Earbuds'}
-];
-const steps=document.getElementById('steps');
-steps.innerHTML=`<div class="step intro on" data-s="-1"><h2>Earbuds that <span>actually sell.</span></h2><p>Millions of you watched these. <span class="dk">Scroll</span><span class="mb">Swipe</span> through my top earbuds.</p></div>`+S.map((s,i)=>`<div class="step" data-s="${i}"><div class="mplate" style="background:${s.bg}">${PH[s.n]?`<img src="img/${PH[s.n]}.jpg" alt="">`:I[s.i](s.c)}</div><span class="k">${esc(s.k)} · ${esc(s.b)}</span><h2>${esc(s.n)}</h2><p>${esc(s.d)}</p><div class="v">${esc(s.v)}<small>views on my videos</small></div><div class="ctas"><a class="btn b-yel" href="${amz(s.q)}">Buy on Amazon</a>${BRAND[s.b]?`<a class="btn b-wht" href="${BRAND[s.b]}">Buy from ${esc(s.b)}</a>`:''}</div></div>`).join('');
-const plate=document.getElementById('plate'),lbl=document.getElementById('plateLbl');
-const show=i=>{const s=S[Math.max(0,i)];plate.style.background=s.bg;plate.innerHTML='<div class="glow"></div>'+(PH[s.n]?`<div class="ph"><img src="img/${PH[s.n]}.jpg" alt="${esc(s.b+' '+s.n)}"></div>`:I[s.i](s.c));const svg=plate.querySelector('svg,.ph');svg.style.transform='scale(.7) rotate(-20deg)';requestAnimationFrame(()=>requestAnimationFrame(()=>svg.style.transform='none'));lbl.textContent=i<0?'Top earbuds':s.b+' '+s.n};
-show(-1);
-let cur=-2;
-const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){steps.querySelectorAll('.step').forEach(x=>x.classList.remove('on'));e.target.classList.add('on');const i=+e.target.dataset.s;if(i!==cur){cur=i;show(i)}}})},{rootMargin:'-45% 0px -45% 0px'});
-steps.querySelectorAll('.step').forEach(x=>so.observe(x));
 
 // Shop
 let filt='all';
