@@ -209,7 +209,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const amz=q=>'https://www.amazon.com/s?k='+encodeURIComponent(q)+'&tag='+TAG;
 
 const I={
-bud:c=>`<svg viewBox="0 0 120 120"><rect x="18" y="58" width="84" height="46" rx="23" fill="${c[0]}"/><rect x="18" y="58" width="84" height="12" rx="6" fill="${c[1]}" opacity=".5"/><circle cx="60" cy="88" r="3" fill="${c[1]}"/><g transform="rotate(-18 42 42)"><ellipse cx="42" cy="38" rx="17" ry="15" fill="${c[1]}"/><circle cx="34" cy="36" r="7" fill="${c[0]}"/></g><g transform="rotate(18 80 38)"><ellipse cx="80" cy="34" rx="17" ry="15" fill="${c[1]}"/><circle cx="88" cy="32" r="7" fill="${c[0]}"/></g></svg>`,
+bud:c=>`<svg viewBox="0 0 120 120"><g transform="rotate(-24 30 66)"><rect x="18" y="30" width="62" height="34" rx="17" fill="${c[1]}" opacity=".55"/></g><rect x="20" y="62" width="80" height="42" rx="21" fill="${c[0]}"/><rect x="20" y="62" width="80" height="8" rx="4" fill="${c[1]}" opacity=".35"/><g transform="rotate(-30 46 58)"><rect x="36" y="38" width="9" height="12" rx="4.5" fill="${c[1]}"/><ellipse cx="46" cy="58" rx="13" ry="11" fill="${c[1]}"/><rect x="46" y="60" width="7" height="22" rx="3.5" fill="${c[1]}"/></g><g transform="rotate(30 76 58)"><rect x="75" y="38" width="9" height="12" rx="4.5" fill="${c[1]}"/><ellipse cx="74" cy="58" rx="13" ry="11" fill="${c[1]}"/><rect x="67" y="60" width="7" height="22" rx="3.5" fill="${c[1]}"/></g><rect x="52" y="90" width="16" height="4" rx="2" fill="${c[1]}" opacity=".6"/></svg>`,
 sport:c=>`<svg viewBox="0 0 120 120"><path d="M70 20c22 0 32 22 22 44-6 14-18 24-30 30" fill="none" stroke="${c[0]}" stroke-width="9" stroke-linecap="round"/><ellipse cx="48" cy="62" rx="26" ry="23" fill="${c[1]}"/><circle cx="40" cy="60" r="10" fill="${c[0]}"/><circle cx="62" cy="54" r="4" fill="${c[0]}" opacity=".6"/></svg>`,
 sportw:c=>I.sport(['#fff','#0E96CF']),
 head:c=>`<svg viewBox="0 0 120 120"><path d="M22 72V58a38 38 0 0 1 76 0v14" fill="none" stroke="${c[0]}" stroke-width="10" stroke-linecap="round"/><rect x="12" y="62" width="26" height="40" rx="12" fill="${c[1]}"/><rect x="82" y="62" width="26" height="40" rx="12" fill="${c[1]}"/><rect x="20" y="70" width="10" height="24" rx="5" fill="${c[0]}" opacity=".5"/><rect x="90" y="70" width="10" height="24" rx="5" fill="${c[0]}" opacity=".5"/></svg>`,
@@ -277,7 +277,7 @@ const P=[
 ];
 
 // Hero art
-document.getElementById('heroIcon').innerHTML=I.bud(['#0E96CF','#0B1F2E']);
+document.getElementById('heroIcon').innerHTML=I.bud(['#0B1F2E','#0E96CF']);
 document.querySelectorAll('.sat').forEach((s,i)=>{const n=s.dataset.i;s.innerHTML=n==='sportw'?I.sport(['#fff','#0E96CF']):I[n](i===1?['#0E96CF','#0B1F2E']:['#0B1F2E','#fff'])});
 
 // Story
