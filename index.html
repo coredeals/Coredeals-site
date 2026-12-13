@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COREDEALS</title>
+<meta name="claude:search" content="A creator link-in-bio website for COREDEALS with brand rundowns, discount links and an Amazon storefront button. Visitors browse featured audio and apparel brands and tap through to shop. Bright blue header with a script logo, yellow accent badges and white cards. Similar to a Linktree, Beacons or Stan Store page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:#0E96CF;--yel:#F4EB50;--navy:#0B1F2E;--bg:light-dark(#ffffff,#0B1F2E);--card:light-dark(#F3F8FB,#13293A);--ink:light-dark(#0B1F2E,#EEF5F9);--mute:light-dark(#4A5E6C,#A9BCC8);--line:light-dark(#DCE8EF,#1F3A4F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Outfit,sans-serif;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding:28px 0 56px;position:relative;overflow:hidden}
+.hero nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:600 15px Outfit,sans-serif}
+.hero nav div{display:flex;gap:18px;flex-wrap:wrap}
+.hero nav a{text-decoration:none;opacity:.92}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;margin-top:40px}
+.hero img{width:100%;max-width:520px;display:block}
+.hero p{font-size:18px;max-width:34ch;margin:18px 0 26px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.b-yel{background:var(--yel);color:var(--navy)}
+.b-wht{background:#fff;color:var(--navy)}
+.spark{position:absolute;right:-60px;bottom:-80px;width:340px;opacity:.12;fill:#fff}
+@media(max-width:760px){.hero .grid{grid-template-columns:1fr;gap:12px;margin-top:24px}.hero img{max-width:340px}}
+</style>
+<header class="hero">
+  <svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+  <div class="wrap">
+    <nav><span>@coredeals</span><div><a href="#brands">Brands</a><a href="#amazon">Amazon</a><a href="#tools">Creator tools</a><a href="#connect">Connect</a></div></nav>
+    <div class="grid">
+      <div><img src="logo.png" alt="COREDEALS Cory logo"></div>
+      <div>
+        <p>The tech and comfy stuff I actually use and recommend. Every link here gets you my discount or goes straight to my picks.</p>
+        <div class="ctas">
+          <a class="btn b-yel" href="https://www.amazon.com/shop/heycory">Shop my Amazon</a>
+          <a class="btn b-wht" href="#brands">See my brands</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.sec{padding:56px 0}
+.sec h2{font-size:clamp(30px,5vw,44px);margin-bottom:8px}
+.sec .lede{color:var(--mute);max-width:60ch;margin:0 0 28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h3{font-size:26px}
+.tag{background:var(--yel);color:var(--navy);font:700 13px Outfit,sans-serif;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.cat{color:var(--blue);font:600 14px Outfit,sans-serif}
+.card p{margin:0;color:var(--mute);flex:1}
+.b-blue{background:var(--blue);color:#fff;width:100%}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+</style>
+<section class="sec" id="brands">
+  <div class="wrap">
+    <h2>Brands I rep</h2>
+    <p class="lede">My partner brands. Tap through and my code or discount is already applied.</p>
+    <div class="cards" id="brandCards"></div>
+    <p class="note">Brand rundowns are first drafts. Tell Claude your real take on each and they'll be rewritten in your voice.</p>
+  </div>
+</section>
+
+<style>
+.amz{background:var(--navy);color:#fff;padding:56px 0}
+.amz .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.amz h2{font-size:clamp(30px,5vw,44px)}
+.amz h2 span{color:var(--yel)}
+.amz p{color:#C9D8E2;max-width:48ch;margin:14px 0 0}
+.amz .side{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.amz small{color:#9FB3C1}
+@media(max-width:760px){.amz .in{grid-template-columns:1fr}}
+</style>
+<section class="amz" id="amazon">
+  <div class="wrap in">
+    <div>
+      <h2>Everything else is on my <span>Amazon storefront</span></h2>
+      <p>Earbuds, headphones, speakers and the random finds that blow up on my page. All in one place, sorted into lists.</p>
+    </div>
+    <div class="side">
+      <a class="btn b-yel" href="https://www.amazon.com/shop/heycory">Open storefront</a>
+      <small>amazon.com/shop/heycory · Prices change often, so check them on Amazon.</small>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tools">
+  <div class="wrap">
+    <h2>Creator tools I use</h2>
+    <p class="lede">If you're building your own affiliate business, these are in my workflow.</p>
+    <div class="cards" id="toolCards"></div>
+  </div>
+</section>
+
+<style>
+.conn{background:var(--blue);color:#fff;padding:56px 0}
+.conn h2{font-size:clamp(30px,5vw,44px);margin-bottom:22px}
+.soc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.soc a{background:rgba(255,255,255,.14);border-radius:18px;padding:18px 20px;text-decoration:none;display:flex;flex-direction:column}
+.soc a:hover{background:rgba(255,255,255,.24)}
+.soc b{font:700 20px Outfit,sans-serif}
+.soc span{opacity:.9;font-size:15px}
+.mail{margin-top:22px;font-size:16px}
+.mail b{color:var(--yel)}
+footer{background:var(--navy);color:#9FB3C1;font-size:13px;padding:22px 0}
+</style>
+<section class="conn" id="connect">
+  <div class="wrap">
+    <h2>Follow along</h2>
+    <div class="soc" id="soc"></div>
+    <p class="mail">Brand partnerships: <b>coredeals@hvcmgmt.com</b></p>
+  </div>
+</section>
+<footer><div class="wrap">Some links on this page are affiliate links. I may earn a commission if you buy through them, at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brands=[
+ {n:'Skullcandy',c:'Earbuds & headphones',t:'Discount link',d:'Bold-looking earbuds and headphones with big bass. A go-to for everyday listening and workouts.',u:'https://skullcandy.sjv.io/c/6510586/2744801/31426',b:'Shop Skullcandy'},
+ {n:'JLab',c:'Earbuds, headphones & speakers',t:'My storefront',d:'Budget-friendly audio that punches way above its price. Great first earbuds or a solid backup pair.',u:'https://shop.jlab.com/COREDEALS',b:'Shop my JLab picks'},
+ {n:'Comfrt',c:'Hoodies & loungewear',t:'Discount link',d:'Buttery soft hoodies, cozy blankets and loungewear. The stuff I live in when I’m not filming.',u:'https://comfrt.com/COREDEALS',b:'Shop Comfrt'},
+ {n:'Cuts Clothing',c:'Everyday essentials',t:'Discount link',d:'Clean, fitted basics that look put-together without trying. Easy everyday fits.',u:'https://shop.cutsclothing.com/CORY1',b:'Shop Cuts'}
+];
+const tools=[
+ {n:'CutAI',c:'AI video editor',t:'Creator tool',d:'AI editing that speeds up turning raw clips into finished posts.',u:'https://tolt.link/coredeals',b:'Try CutAI'},
+ {n:'The Fast Track Clubhouse',c:'Affiliate community',t:'Community',d:'Training and community for TikTok Shop affiliates who want to grow faster.',u:'https://live.thefasttrackgirl.com/a/rk2cwylrBx/4825',b:'Join the Clubhouse'}
+];
+const card=x=>`<article class="card"><div class="top"><span class="cat">${esc(x.c)}</span><span class="tag">${esc(x.t)}</span></div><h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><a class="btn b-blue" href="${esc(x.u)}">${esc(x.b)}</a></article>`;
+document.getElementById('brandCards').innerHTML=brands.map(card).join('');
+document.getElementById('toolCards').innerHTML=tools.map(card).join('');
+const soc=[['TikTok','@coredeals','https://www.tiktok.com/@coredeals'],['YouTube','@Coredeals','https://www.youtube.com/@Coredeals'],['Instagram','@cd_cory','https://www.instagram.com/cd_cory']];
+document.getElementById('soc').innerHTML=soc.map(([n,h,u])=>`<a href="${u}"><b>${n}</b><span>${h}</span></a>`).join('');
+}
+</script>
+</body>
+</html>
