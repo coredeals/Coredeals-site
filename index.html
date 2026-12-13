@@ -60,9 +60,10 @@ a{color:inherit}
 .sec .lede{color:var(--mute);max-width:60ch;margin:0 0 28px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px}
-.card .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cat{flex:1;line-height:1.3}
 .card h3{font-size:26px}
-.tag{background:var(--yel);color:var(--navy);font:700 13px Outfit,sans-serif;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.tag{flex:none;background:var(--yel);color:var(--navy);font:700 13px Outfit,sans-serif;padding:5px 11px;border-radius:999px;white-space:nowrap}
 .cat{color:var(--blue);font:600 14px Outfit,sans-serif}
 .card p{margin:0;color:var(--mute);flex:1}
 .b-blue{background:var(--blue);color:#fff;width:100%}
@@ -73,7 +74,6 @@ a{color:inherit}
     <h2>Brands I rep</h2>
     <p class="lede">My partner brands. Tap through and my code or discount is already applied.</p>
     <div class="cards" id="brandCards"></div>
-    <p class="note">Brand rundowns are first drafts. Tell Claude your real take on each and they'll be rewritten in your voice.</p>
   </div>
 </section>
 
@@ -134,7 +134,7 @@ footer{background:var(--navy);color:#9FB3C1;font-size:13px;padding:22px 0}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brands=[
  {n:'Skullcandy',c:'Earbuds & headphones',t:'Discount link',d:'Bold-looking earbuds and headphones with big bass. A go-to for everyday listening and workouts.',u:'https://skullcandy.sjv.io/c/6510586/2744801/31426',b:'Shop Skullcandy'},
- {n:'JLab',c:'Earbuds, headphones & speakers',t:'My storefront',d:'Budget-friendly audio that punches way above its price. Great first earbuds or a solid backup pair.',u:'https://shop.jlab.com/COREDEALS',b:'Shop my JLab picks'},
+ {n:'JLab',c:'Earbuds, headphones & speakers',t:'Storefront',d:'Budget-friendly audio that punches way above its price. Great first earbuds or a solid backup pair.',u:'https://shop.jlab.com/COREDEALS',b:'Shop my JLab picks'},
  {n:'Comfrt',c:'Hoodies & loungewear',t:'Discount link',d:'Buttery soft hoodies, cozy blankets and loungewear. The stuff I live in when I’m not filming.',u:'https://comfrt.com/COREDEALS',b:'Shop Comfrt'},
  {n:'Cuts Clothing',c:'Everyday essentials',t:'Discount link',d:'Clean, fitted basics that look put-together without trying. Easy everyday fits.',u:'https://shop.cutsclothing.com/CORY1',b:'Shop Cuts'}
 ];
