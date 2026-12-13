@@ -34,7 +34,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .top nav{display:flex;gap:18px;overflow-x:auto}
 .top nav a{text-decoration:none;white-space:nowrap}
 .top .mini{height:30px;opacity:0;transition:opacity .3s}.top.solid .mini{opacity:1}
-@media(max-width:640px){.top nav a.opt{display:none}}
+@media(max-width:640px){.top .wrap{padding:0 12px;gap:8px}.top .mini{display:none}.top nav{gap:4px;width:100%;justify-content:space-between;scrollbar-width:none}.top nav a{font-size:14px;padding:8px 6px}}
 .hero{background:var(--blue);color:#fff;min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding:90px 0 60px}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;position:relative;z-index:1}
 .hero .logo{width:100%;max-width:560px;display:block}
@@ -55,7 +55,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes bob{50%{transform:translateY(-10px)}}
 .cue{animation-name:cue}@keyframes cue{50%{transform:translate(-50%,-8px)}}
-@media(max-width:800px){.hero{min-height:0;padding:76px 0 50px}.hero .grid{grid-template-columns:1fr;gap:10px}.orbit{max-width:230px;order:-1}.hero .logo{max-width:300px}.hero p{margin:14px 0 20px}.stats{gap:18px;margin-top:24px}.cue{display:none}}
+@media(max-width:800px){.hero{min-height:0;padding:76px 0 50px}.hero .grid{grid-template-columns:1fr;gap:10px}.orbit{display:none}.hero .logo{max-width:260px}.hero p{margin:14px 0 20px}.stats{gap:18px;margin-top:24px}.cue{display:none}}
 </style>
 <header class="top" id="top"><div class="wrap">
   <img class="mini" src="logo.png" alt="COREDEALS">
