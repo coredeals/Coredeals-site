@@ -89,7 +89,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .bar{position:sticky;top:60px;z-index:10;background:var(--bg);padding:12px 0;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--line)}
 .search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 18px;max-width:440px}
 .search input{flex:1;border:0;background:none;color:var(--ink);font:16px Inter,sans-serif;height:46px;outline:none}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chipwrap{position:relative;display:flex;align-items:center;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
+.chipnav{display:none;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 18px/1 Outfit,sans-serif;cursor:pointer;align-items:center;justify-content:center}
+.chipnav[disabled]{opacity:.3;cursor:default}
 .chips button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Outfit,sans-serif;cursor:pointer}
 .chips button.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin-top:24px}
@@ -111,6 +114,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .bgroup{margin-top:34px}.bhead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:10px}.bhead h3{font-size:clamp(26px,3.5vw,34px)}.bhead span{color:var(--mute);font-size:14px}.bhead a{margin-left:auto;color:var(--blue);font:700 14px Outfit,sans-serif;text-decoration:none}
 .more{margin-top:30px;display:flex;justify-content:center}
 @media(max-width:640px){.shop{padding:50px 0}.shop .lede{font-size:16px;margin-bottom:12px}.bar{top:60px;gap:8px;padding:8px 0}.search input{height:42px}
+.chips{flex-wrap:nowrap;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:thin;padding-bottom:6px;-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{height:4px}.chips::-webkit-scrollbar-thumb{background:var(--blue);border-radius:4px}.chipnav{display:flex}
 .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.p{border-radius:18px}.p:hover{transform:none}
 .p .img{aspect-ratio:1}.p .img svg{width:62%}.p .views{left:8px;top:8px;font-size:10px;padding:3px 7px}
 .p .body{padding:10px 11px 12px;gap:3px}.p .br{font-size:11px}.p h3{font-size:16px}.p p{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -122,7 +126,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     <p class="lede rv">The tech brands I actually rep and test on camera. Tap a brand, or search for what you need.</p>
     <div class="bar">
       <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search a product or type (earbuds, gym, ANC)…" aria-label="Search products"></label>
-      <div class="chips" id="chips"></div>
+      <div class="chipwrap"><button class="chipnav" id="chipL" aria-label="Scroll brands left">&lsaquo;</button><div class="chips" id="chips"></div><button class="chipnav" id="chipR" aria-label="Scroll brands right">&rsaquo;</button></div>
     </div>
     <div id="grid"></div>
     <p class="empty" id="empty">Nothing matches that yet. Check my Amazon storefront for everything else.</p>
@@ -148,20 +152,27 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .brands .card{background:#fff;border-color:transparent;color:var(--navy)}
 .brands .card p{color:#4A5E6C}
 .brands .tag{background:var(--navy);color:var(--yel)}
+.sec.slim{padding:44px 0}.sec.slim h2{font-size:clamp(26px,3.6vw,36px)}.sec.slim .lede{margin:0 0 16px;font-size:15px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .2s}.row:hover{transform:translateY(-2px)}
+.row .lg{width:68px;height:38px;border-radius:11px;padding:6px 9px;box-shadow:0 4px 12px rgba(11,31,46,.14)}.row .lg.sq{width:38px;padding:6px}.row .lg b{font-size:17px}
+.row .tx{flex:1;min-width:0;display:flex;flex-direction:column}.row .n{font:700 17px Outfit,sans-serif}.row .c{font-size:13px;color:var(--mute)}.row .go{flex:none;font:700 22px/1 Outfit,sans-serif;color:var(--blue)}
+.brands .row{background:#fff;border-color:transparent;color:var(--navy)}.brands .row .c{color:#4A5E6C}
+@media(max-width:640px){.sec.slim{padding:34px 0}}
 </style>
-<section class="sec brands" id="brands">
+<section class="sec slim brands" id="brands">
   <div class="wrap">
     <h2 class="rv">Brands I rep</h2>
     <p class="lede rv">My partner brands. Tap through and my code or discount is already applied.</p>
-    <div class="cards" id="brandCards"></div>
+    <div class="rows" id="brandCards"></div>
   </div>
 </section>
 
-<section class="sec" id="tools">
+<section class="sec slim" id="tools">
   <div class="wrap">
     <h2 class="rv">Creator tools I use</h2>
     <p class="lede rv">If you're building your own affiliate business, these are in my workflow.</p>
-    <div class="cards" id="toolCards"></div>
+    <div class="rows" id="toolCards"></div>
   </div>
 </section>
 
@@ -212,7 +223,7 @@ home:c=>`<svg viewBox="0 0 120 120"><path d="M30 34h52l-6 70H36Z" fill="${c[1]}"
 const TONES=[['#F4EB50','#0E96CF','#0E96CF'],['#0E96CF','#ffffff','#F4EB50'],['#0B1F2E','#0E96CF','#F4EB50'],['#DCF1FB','#0B1F2E','#0E96CF']];
 const art=(icon,t)=>{const T=TONES[t%4];return I[icon]([T[2],T[1]])};
 
-const PH={"JBuds Mini": "jbuds-mini", "Go Air Pop+": "go-air-pop-plus", "Go Pop ANC": "go-pop-anc", "JBuds Mini ANC": "jbuds-mini-anc", "Go Pop+ 2-Pack": "go-pop-plus-2pack", "Go Pods ANC": "go-pods-anc", "Go Air Tones": "go-air-tones", "Go Sport+": "go-sport-plus", "JBuds Sport ANC 4": "jbuds-sport-anc-4", "Flex Open": "flex-open", "JBuds Lux ANC": "jbuds-lux-anc", "Studio 2": "studio-2", "Pop Party": "pop-party", "Go Party": "go-party", "Push 540 Open": "push-540-open", "Crusher 540 Active": "crusher-540-active", "Crusher 720": "crusher-720", "Crusher 1080 ANC": "crusher-1080-anc", "Crusher ANC 2": "crusher-anc-2", "Icon 180": "icon-180"};
+const PH={"JBuds Mini": "jbuds-mini", "Go Air Pop+": "go-air-pop-plus", "Go Pop ANC": "go-pop-anc", "JBuds Mini ANC": "jbuds-mini-anc", "Go Pop+ 2-Pack": "go-pop-plus-2pack", "Go Pods ANC": "go-pods-anc", "Go Air Tones": "go-air-tones", "Go Sport+": "go-sport-plus", "JBuds Sport ANC 4": "jbuds-sport-anc-4", "Flex Open": "flex-open", "JBuds Lux ANC": "jbuds-lux-anc", "Studio 2": "studio-2", "Pop Party": "pop-party", "Go Party": "go-party", "Push 540 Open": "push-540-open", "Crusher 540 Active": "crusher-540-active", "Crusher 720": "crusher-720", "Crusher 1080 ANC": "crusher-1080-anc", "Crusher ANC 2": "crusher-anc-2", "Icon 180": "icon-180", "SHOKZ|OpenFit Air": "https://cdn.shopify.com/s/files/1/0857/5574/files/OpenFitAir-Black_bd831042-5915-4715-9a9b-69830ee4a335.webp", "SHOKZ|OpenFit 2+": "https://cdn.shopify.com/s/files/1/0857/5574/files/UCS__BK_1.webp", "SHOKZ|OpenDots 2": "https://cdn.shopify.com/s/files/1/0857/5574/files/OpenDots2_WT_1.webp", "SHOKZ|OpenDots Air": "https://cdn.shopify.com/s/files/1/0857/5574/files/OpenDotsAir_PR_1.webp", "SHOKZ|OpenRun Pro 2 Mini": "https://cdn.shopify.com/s/files/1/0857/5574/files/OpenRun_Pro_2_mini-BK-01.webp", "SHOKZ|OpenDots ONE": "https://cdn.shopify.com/s/files/1/0857/5574/files/opendos-one-pink-1.webp", "SHOKZ|OpenFit Air 2": "https://cdn.shopify.com/s/files/1/0857/5574/files/OpenFit_Air_2-Black-1.webp", "SHOKZ|OpenFit Pro": "https://cdn.shopify.com/s/files/1/0857/5574/files/BK_1.webp", "SHOKZ|OpenRun Pro 2": "https://cdn.shopify.com/s/files/1/0857/5574/files/LunarWhiteStandard_1.webp", "SHOKZ|OpenRun Air 2": "https://cdn.shopify.com/s/files/1/0857/5574/files/OpenRun_Air_2-STBlack-1.webp", "SHOKZ|OpenRun": "https://cdn.shopify.com/s/files/1/0857/5574/products/BlackStandard_d259cb83-d50f-4290-9686-f91a817adb35.png", "SHOKZ|OpenMove": "https://cdn.shopify.com/s/files/1/0857/5574/products/GREY1.png", "Nothing|Ear (3)": "https://cdn.shopify.com/s/files/1/0579/8091/1768/files/Ear3-white_9c7c5465-3f29-4bb9-a438-7883444a6bad.png", "Nothing|Ear (a)": "https://cdn.shopify.com/s/files/1/0579/8091/1768/files/BA_360_CLEFFA_010.1001.png", "Nothing|Headphone (1)": "https://cdn.shopify.com/s/files/1/0579/8091/1768/files/headphone-1-black-3_4-view-thumbnail.webp", "Nothing|Headphone (a)": "https://cdn.shopify.com/s/files/1/0579/8091/1768/files/headphone-a-white-3_4-view-thumbnail.webp", "Nothing|Phone (4a) Pro": "https://cdn.shopify.com/s/files/1/0579/8091/1768/files/Phone-4a-Pro-White.png", "Nothing|Ear (open)": "https://cdn.shopify.com/s/files/1/0579/8091/1768/files/0000s_0028_Ear-_open_-white.png", "Nothing|Ear (3a)": "https://cdn.shopify.com/s/files/1/0579/8091/1768/files/product-thumbnail-white.png", "Nothing|Buds Pro 2": "https://cdn.shopify.com/s/files/1/0579/8091/1768/files/CMF-Buds-Pro-2_Orange_1.png", "Nothing|Buds 2a": "https://cdn.shopify.com/s/files/1/0579/8091/1768/files/CMFBuds2a-1352x1352-DarkGrey-2Back_af9f3462-8eff-4e8c-b952-5bc2b73b627b.png", "Nothing|Headphone Pro": "https://cdn.shopify.com/s/files/1/0579/8091/1768/files/cmf-headphone-pro-light-green-3_4-view-thumbnail.webp", "Nothing|Watch 3 Pro": "https://cdn.shopify.com/s/files/1/0579/8091/1768/files/CMFWatch3Pro-Orange_23aacc4a-7ede-4ec1-8cfa-d7ed422570d4.png", "Nothing|Clip Pro": "https://cdn.shopify.com/s/files/1/0579/8091/1768/files/cmf-clip-pro-coral_1d5a8729-8e4e-40ef-bf8d-18b2b5106ca2.webp", "Nothing|Speaker S & M": "https://cdn.shopify.com/s/files/1/0579/8091/1768/files/cmf-speaker-s-turquoise-thumbnail_db5fcdd9-7eea-4722-9d0e-622545d00854.webp", "Skullcandy|Method 360 ANC": "https://cdn.shopify.com/s/files/1/0635/5114/3993/files/1_method360_leopard.png", "Skullcandy|Dime 360": "https://cdn.shopify.com/s/files/1/0635/5114/3993/files/26A_Dime_360_True_Black_S2DPW-T740_Buy_Boxes_1.png", "Skullcandy|Push 720 Open": "https://cdn.shopify.com/s/files/1/0635/5114/3993/files/Push720Open_Black_1_212249d0-3f25-4bb7-b265-1757aa13dda0.png", "Skullcandy|Hesh 540 ANC": "https://cdn.shopify.com/s/files/1/0635/5114/3993/files/Black_1.png", "Skullcandy|Dime 3": "https://cdn.shopify.com/s/files/1/0635/5114/3993/files/Dime3_PSR-Blue_1.png", "Skullcandy|Hesh 360": "https://cdn.shopify.com/s/files/1/0635/5114/3993/files/Hesh360_bone_1.png", "Skullcandy|Aviator 900 ANC": "https://cdn.shopify.com/s/files/1/0635/5114/3993/files/Aviator900ANC_Black_1.png", "Skullcandy|Session 360": "https://cdn.shopify.com/s/files/1/0635/5114/3993/files/Session360_Black_1.png", "Skullcandy|Session 540": "https://cdn.shopify.com/s/files/1/0635/5114/3993/files/Session540_Black_1.png", "Skullcandy|Session 900": "https://cdn.shopify.com/s/files/1/0635/5114/3993/files/Session900_Primer_1.png", "Skullcandy|Riff Wireless 2": "https://cdn.shopify.com/s/files/1/0635/5114/3993/files/Riff2_buy_box_black_1.png", "Skullcandy|Smokin' Buds": "https://cdn.shopify.com/s/files/1/0635/5114/3993/files/smokin_buds_buy_box_black_1.png", "JLab|GO Sport ANC": "https://cdn.shopify.com/s/files/1/0240/9337/files/2_GOSportANC_Graphite.jpg", "JLab|JBuds Mini Tones": "https://cdn.shopify.com/s/files/1/0240/9337/files/4_JBudsMiniTones_728N.jpg", "JLab|Epic Lab Edition": "https://cdn.shopify.com/s/files/1/0240/9337/files/JLab.comHi-Res_3.jpg", "JLab|Epic Open Sport": "https://cdn.shopify.com/s/files/1/0240/9337/files/JLab.comHi-Res_2_eafcaa7e-43fa-4998-92e4-fe8316b11950.jpg", "JLab|Epic Lux Lab Edition": "https://cdn.shopify.com/s/files/1/0240/9337/files/JLab.com_Hi-Res_4.jpg", "JLab|Go Lux ANC": "https://cdn.shopify.com/s/files/1/0240/9337/files/1_GOLuxANC_Graphite_f699fe63-1c45-4ee5-9e56-e5121a9a9edb.jpg", "JLab|Rewind 2": "https://cdn.shopify.com/s/files/1/0240/9337/files/2_Rewind2_BlackOrange.jpg", "JLab|Nightfall": "https://cdn.shopify.com/s/files/1/0240/9337/files/1_Nightfall_Wireless_5d798acd-a3d6-4744-b979-de0e344455a8.jpg", "JLab|JBuds Party": "https://cdn.shopify.com/s/files/1/0240/9337/files/1_JBudsParty_Black_4b471daf-7e28-4983-b12a-2fcc0611456a.jpg", "JLab|Epic Party": "https://cdn.shopify.com/s/files/1/0240/9337/files/1_EpicParty_Black_4dc95ae5-5c39-4a32-b202-f000b42edf8e.jpg", "JLab|Epic Keyboard": "https://cdn.shopify.com/s/files/1/0240/9337/files/EpicKeyboardfront2-min.jpg", "Ridge|MagSafe Wallet": "https://cdn.shopify.com/s/files/1/0613/6213/files/BasecampOrange-THUMBNAIL_1.jpg", "Ridge|MagSafe Cardholder": "https://cdn.shopify.com/s/files/1/0613/6213/files/MagsafeCardholder-Black-THUMBNAIL_f9e7ec6a-c1ac-48dc-99c9-7a2aecbcbad1.jpg", "Ridge|Wall Charger Set": "https://cdn.shopify.com/s/files/1/0613/6213/files/Power-Adapter-Kit-Basecamp-Orange-THUMBNAIL_16f9cf41-4390-40b2-86fc-c53605d2cd12.jpg", "Ridge|Tracker Card": "https://cdn.shopify.com/s/files/1/0613/6213/files/TrackerCard-Render1_2ddd9051-274d-4bc7-81cb-f4c216a06bd2.jpg", "ESR|AirPods Case": "https://cdn.shopify.com/s/files/1/0694/0242/7619/files/AirPods-5-4-Pulse-FlickLock-Magnetic-Case-ESR-255564595.png", "ESR|Classic iPhone Case": "https://cdn.shopify.com/s/files/1/0694/0242/7619/files/iPhone-17-Classic-Hybrid-Magnetic-Case-_Camera-Control_-Clear-ESR-224905863.jpg", "Baseus|Inspire XC1": "https://cdn.shopify.com/s/files/1/0555/8432/5709/files/Baseus_Inspire_XC1_Open-Ear_True_Wireless_Earbuds_Black_9.jpg"};
 const F={};
 const P=[
 ['JBuds Mini','JLab','bud','Earbuds so small the case clips on your keys. Multipoint Bluetooth.','25.3M','earbuds budget','JLab JBuds Mini True Wireless Earbuds'],
@@ -229,6 +240,17 @@ const P=[
 ['JBuds Lux ANC','JLab','head','Over-ear noise cancelling headphones.','','headphones anc','JLab JBuds Lux ANC Wireless Over-Ear Headphones'],
 ['Pop Party','JLab','speaker','Ultra-portable, waterproof, with RGB lights.','18.6M','speaker','JLab Pop Party Portable Bluetooth Speaker'],
 ['Go Party','JLab','speaker','Waterproof party speaker with RGB lights.','','speaker','JLab Go Party Portable Bluetooth Speaker'],
+['GO Sport ANC','JLab','sport','Workout earbuds with noise cancelling.','','earbuds gym workout anc','JLab GO Sport ANC True Wireless Earbuds'],
+['JBuds Mini Tones','JLab','bud','Compact JBuds Mini earbuds with touch controls.','','earbuds budget','JLab JBuds Mini Tones Earbuds'],
+['Epic Lab Edition','JLab','bud','Premium noise cancelling earbuds.','','earbuds anc','JLab Epic Lab Edition ANC Earbuds'],
+['Epic Open Sport','JLab','sport','Open-ear sport earbuds with Hi-Res audio, 30+ hours.','','earbuds open ear gym','JLab Epic Open Sport Earbuds'],
+['Epic Lux Lab Edition','JLab','head','Premium noise cancelling over-ears.','','headphones anc','JLab Epic Lux Lab Edition ANC Headphones'],
+['Go Lux ANC','JLab','head','Budget-friendly noise cancelling over-ears.','','headphones anc budget','JLab Go Lux ANC Wireless Headphones'],
+['Rewind 2','JLab','head','Retro-style wireless headphones.','','headphones','JLab Rewind 2 Wireless Retro Headphones'],
+['Nightfall','JLab','head','Wireless gaming headset with 50mm drivers.','','headphones gaming','JLab Nightfall Wireless Gaming Headset'],
+['JBuds Party','JLab','speaker','Portable speaker with customizable RGB lights.','','speaker','JLab JBuds Party Portable Bluetooth Speaker'],
+['Epic Party','JLab','speaker','Big party speaker built to fill a room.','','speaker','JLab Epic Party Bluetooth Speaker'],
+['Epic Keyboard','JLab','tech','Wireless keyboard that switches between devices.','','keyboard','JLab Epic Wireless Keyboard'],
 ['Method 540 ANC','Skullcandy','bud','Noise cancelling earbuds with sound by Bose.','4.0M','earbuds anc','Skullcandy Method 540 ANC Wireless Earbuds'],
 ['Method 360 ANC','Skullcandy','bud','Noise cancelling earbuds with sound by Bose.','4.7M','earbuds anc','Skullcandy Method 360 ANC Wireless Earbuds'],
 ['Dime 360','Skullcandy','bud','Secure-fit true wireless earbuds.','','earbuds budget','Skullcandy Dime 360 True Wireless Earbuds'],
@@ -241,18 +263,39 @@ const P=[
 ['Crusher Evo','Skullcandy','head','Multi-sensory bass headphones.','','headphones bass','Skullcandy Crusher Evo Wireless Headphones'],
 ['Hesh 540 ANC','Skullcandy','head','Noise cancelling over-ears.','','headphones anc','Skullcandy Hesh 540 ANC Noise Cancelling Headphones'],
 ['Icon 180','Skullcandy','head','On-ear headphones with a 50-hour battery.','2.7M','headphones','Skullcandy Icon 180 Wireless On-Ear Headphones'],
+['Dime 3','Skullcandy','bud','Pocket-size true wireless earbuds.','','earbuds budget','Skullcandy Dime 3 True Wireless Earbuds'],
+["Smokin' Buds",'Skullcandy','bud','Everyday true wireless earbuds.','','earbuds budget',"Skullcandy Smokin' Buds True Wireless Earbuds"],
+['Hesh 360','Skullcandy','head','Over-ear headphones with a 100-hour battery.','','headphones','Skullcandy Hesh 360 Wireless Headphones'],
+['Aviator 900 ANC','Skullcandy','head','Adaptive noise cancelling over-ears.','','headphones anc','Skullcandy Aviator 900 ANC Headphones'],
+['Riff Wireless 2','Skullcandy','head','Light on-ear wireless headphones.','','headphones budget','Skullcandy Riff Wireless 2 On-Ear Headphones'],
+['Session 360','Skullcandy','speaker','Magnetic portable Bluetooth speaker.','','speaker','Skullcandy Session 360 Portable Bluetooth Speaker'],
+['Session 540','Skullcandy','speaker','Portable Bluetooth speaker.','','speaker','Skullcandy Session 540 Portable Bluetooth Speaker'],
+['Session 900','Skullcandy','speaker','Big portable speaker with party mode.','','speaker','Skullcandy Session 900 Portable Bluetooth Speaker'],
 ['OpenFit Air','SHOKZ','sport','Open-ear, water resistant, secure fit.','1.4M','earbuds open ear gym','SHOKZ OpenFit Air Open-Ear Headphones'],
 ['OpenFit 2+','SHOKZ','sport','Open-ear with Dolby audio and wireless charging.','','earbuds open ear gym','SHOKZ OpenFit 2+ Open-Ear Earbuds'],
 ['OpenDots 2','SHOKZ','sport','Clip-on open-ear with Dolby audio and 3-mic calls.','1.0M','earbuds open ear clip','SHOKZ OpenDots 2 Open-Ear Clip-On Earbuds'],
 ['OpenDots Air','SHOKZ','sport','Lightweight clip-on open-ear earbuds.','','earbuds open ear clip','SHOKZ OpenDots Air Open-Ear Clip-On Earbuds'],
 ['OpenRun Pro 2 Mini','SHOKZ','sport','Bone conduction sport headphones.','','headphones gym running','SHOKZ OpenRun Pro 2 Mini Bone Conduction'],
+['OpenDots ONE','SHOKZ','sport','Clip-on open-ear earbuds.','','earbuds open ear clip','SHOKZ OpenDots ONE Open-Ear Earbuds'],
+['OpenFit Air 2','SHOKZ','sport','Open earbuds with secure earhooks.','','earbuds open ear gym','SHOKZ OpenFit Air 2 Open Earbuds'],
+['OpenFit Pro','SHOKZ','sport','Open-ear earbuds with noise reduction and Dolby Atmos.','','earbuds open ear','SHOKZ OpenFit Pro Open-Ear Earbuds'],
+['OpenRun Pro 2','SHOKZ','sport','Bone conduction sport headphones, sweat resistant.','','headphones gym running','SHOKZ OpenRun Pro 2 Bone Conduction Headphones'],
+['OpenRun Air 2','SHOKZ','sport','Lightweight bone conduction headphones.','','headphones gym running','SHOKZ OpenRun Air 2 Bone Conduction Headphones'],
+['OpenRun','SHOKZ','sport','Classic bone conduction running headphones.','','headphones gym running','SHOKZ OpenRun Bone Conduction Headphones'],
+['OpenMove','SHOKZ','sport','Budget bone conduction sport headphones.','','headphones gym budget','SHOKZ OpenMove Bone Conduction Headphones'],
 ['Ear (3)','Nothing','bud','Hybrid noise cancelling with a built-in Super Mic.','','earbuds anc','Nothing Ear (3) Wireless Earbuds'],
-['Ear (3a)','Nothing','bud','CMF by Nothing. Hybrid noise cancelling with Hi-Res audio.','','earbuds anc','CMF by Nothing Ear (3a) Noise Cancelling Earbuds'],
+['Ear (3a)','Nothing','bud','Hybrid noise cancelling with Hi-Res audio.','','earbuds anc','Nothing Ear (3a) Noise Cancelling Earbuds'],
 ['Ear (a)','Nothing','bud','Wireless earbuds with ChatGPT built in.','','earbuds','Nothing Ear (a) Wireless Earbuds'],
 ['Headphone (1)','Nothing','head','Hybrid noise cancelling over-ears.','','headphones anc','Nothing Headphone (1) Noise Cancelling Headphones'],
 ['Headphone (a)','Nothing','head','Adaptive noise cancelling over-ears.','','headphones anc','Nothing Headphone (a) Noise Cancelling Headphones'],
 ['Headphone Pro','Nothing','head','CMF by Nothing. Modular over-ear headphones.','','headphones','CMF Headphone Pro Wireless Over-Ear Headphones'],
 ['Phone (4a) Pro','Nothing','phone','The see-through Android phone.','2.4M','phone','Nothing Phone (4a) Pro'],
+['Ear (open)','Nothing','sport','Open-ear earbuds with Nothing design.','','earbuds open ear','Nothing Ear (open) Open-Ear Earbuds'],
+['Buds Pro 2','Nothing','bud','CMF by Nothing. Adjustable noise cancelling earbuds.','','earbuds anc','CMF Buds Pro 2 Wireless Earbuds'],
+['Buds 2a','Nothing','bud','CMF by Nothing. Budget earbuds with 12.4mm drivers.','','earbuds budget','CMF Buds 2a Wireless Earbuds'],
+['Clip Pro','Nothing','sport','CMF by Nothing. Clip-on open-ear earbuds.','','earbuds open ear clip','CMF Clip Pro Open-Ear Earbuds'],
+['Speaker S & M','Nothing','speaker','CMF by Nothing. Portable bass speakers in two sizes.','','speaker','CMF by Nothing Portable Bluetooth Speaker'],
+['Watch 3 Pro','Nothing','sportw','CMF by Nothing. Smart watch with Bluetooth calls.','','watch','CMF Watch 3 Pro Smart Watch'],
 ['Go 5','JBL','speaker','Ultra-portable speaker, IP68 waterproof and drop-proof.','','speaker','JBL Go 5 Portable Waterproof Speaker'],
 ['Flip 7','JBL','speaker','Portable speaker, waterproof and drop-proof.','','speaker','JBL Flip 7 Portable Bluetooth Speaker'],
 ['Live 780NC','JBL','head','Over-ear noise cancelling headphones.','','headphones anc','JBL Live 780NC Wireless Over-Ear Noise Cancelling Headphones'],
@@ -260,13 +303,39 @@ const P=[
 ['Major V','Marshall','head','Iconic on-ear Bluetooth headphones.','','headphones','Marshall Major V Wireless On-Ear Headphones'],
 ['Inspire XC1','Baseus','sport','Clip-on open-ear earbuds with sound by Bose.','','earbuds open ear clip','Baseus Inspire XC1 Open Ear Clip-On Earbuds'],
 ['Nano Power Bank','Anker','power','Magnetic Qi2 15W wireless charging, 5,000mAh.','0.5M','charger power bank','Anker Nano Magnetic Power Bank 5000mAh Qi2'],
+['Zolo Magnetic Power Bank','Anker','power','10,000mAh magnetic battery pack.','','charger power bank','Anker Zolo Magnetic Power Bank 10000mAh'],
+['soundcore Select 4 Go','Anker','speaker','soundcore by Anker. Waterproof shower speaker.','','speaker','soundcore Select 4 Go Bluetooth Speaker'],
+['soundcore Boom 2','Anker','speaker','soundcore by Anker. Outdoor speaker with big bass.','','speaker','soundcore Boom 2 Bluetooth Speaker'],
+['soundcore Boom Go 3i','Anker','speaker','soundcore by Anker. Small rugged speaker.','','speaker','soundcore Boom Go 3i Bluetooth Speaker'],
+['soundcore P30i','Anker','bud','soundcore by Anker. Noise cancelling earbuds.','','earbuds anc budget','soundcore P30i Noise Cancelling Earbuds'],
+['soundcore C50i','Anker','sport','soundcore by Anker. Clip-on open-ear earbuds.','','earbuds open ear clip','soundcore C50i Open-Ear Earbuds'],
 ['iPhone Case','Ridge','phone','8ft drop protection, MagSafe compatible.','0.9M','case phone','Ridge iPhone Case MagSafe'],
+['MagSafe Wallet','Ridge','phone','Slim RFID-blocking wallet that snaps on your phone.','','wallet phone','Ridge MagSafe Wallet'],
+['MagSafe Cardholder','Ridge','phone','Slim magnetic card holder.','','wallet phone','Ridge MagSafe Cardholder'],
+['Power Bank','Ridge','power','5-in-1 portable fast charger, MagSafe compatible.','','charger power bank','Ridge Power Bank 5-in-1'],
+['Wall Charger Set','Ridge','power','Fast wall charger set.','','charger','Ridge Wall Charger Set'],
+['Tracker Card','Ridge','tech','Wallet tracker card.','','tracker','Ridge Tracker Card'],
 ['Kick-Out Grip','PopSockets','phone','MagSafe grip that flips into a kickstand.','','phone grip','PopSockets Kick-Out Grip with MagSafe'],
 ['MagSafe Grip','PopSockets','phone','Magnetic phone grip and holder.','','phone grip','PopSockets Phone Grip for MagSafe'],
+['Low-Pro MagSafe Grip','PopSockets','phone','Slim magnetic grip and phone holder.','','phone grip','PopSockets Low-Pro MagSafe Grip'],
+['Low-Pro MagSafe Case','PopSockets','phone','Protective iPhone case for the Low-Pro grip.','','case phone','PopSockets Low-Pro MagSafe Case iPhone'],
+['MagSafe PowerPack','PopSockets','power','5,000mAh magnetic power bank with a grip.','','charger power bank','PopSockets MagSafe PowerPack 5000mAh'],
+['PopWallet+','PopSockets','phone','MagSafe wallet with a grip.','','wallet phone','PopSockets PopWallet+ MagSafe'],
+['Suction Mount','PopSockets','phone','3-in-1 MagSafe suction mount and grip.','','phone grip mount','PopSockets MagSafe Suction Mount PopGrip'],
+['Squishy Grip','PopSockets','phone','Squishy MagSafe PopGrip.','','phone grip','PopSockets Squishy MagSafe PopGrip'],
 ['AirPods Case','ESR','tech','MagSafe case for AirPods 4 and 5.','','case airpods','ESR AirPods 5 4 Case MagSafe'],
 ['iPad Keyboard Case','ESR','tech','Ultra-light iPad case with keyboard.','','ipad keyboard case','ESR iPad A16 Case with Keyboard'],
+['Classic iPhone Case','ESR','phone','MagSafe iPhone case with camera control cutout.','','case phone','ESR Classic Series iPhone 17 Case MagSafe'],
+['Cyber Tough Case','ESR','phone','Shockproof iPhone case.','','case phone','ESR Cyber Tough iPhone Case'],
+['MagSafe Wallet','ESR','phone','Magnetic wallet that holds 3 to 5 cards.','','wallet phone','ESR MagSafe Wallet'],
+['Armorite Screen Protector','ESR','phone','Tempered glass screen protector with privacy option.','','screen protector phone','ESR Armorite Screen Protector iPhone'],
 ['Mobi Fold Mouse','Logitech','tech','Foldable travel mouse with quiet clicks.','1.6M','mouse','Logitech Mobi Fold Foldable Wireless Mouse'],
+['Pebble Mouse 2','Logitech','tech','Slim, quiet Bluetooth mouse.','','mouse','Logitech Pebble Mouse 2 M350s'],
+['MX Master 4','Logitech','tech','Ergonomic performance mouse.','','mouse','Logitech MX Master 4'],
 ['Watch Screen Protector','MAGIC JOHN','tech','Ceramic Apple Watch screen protector, 2-pack.','','apple watch','MAGIC JOHN Apple Watch Ceramic Screen Protector'],
+['MagSafe Snap-On Case','MAGIC JOHN','phone','Magnetic iPhone case.','','case phone','MAGIC JOHN MagSafe Phone Case iPhone'],
+['iPhone Case','MAGIC JOHN','phone','Protective iPhone case.','','case phone','MAGIC JOHN iPhone Case'],
+['Privacy Screen Protector','MAGIC JOHN','phone','Privacy screen protector for iPhone.','','screen protector phone','MAGIC JOHN Privacy Screen Protector iPhone'],
 ['Edge Pro','Xtra','cam','4K/60fps action camera with a 1/1.3" sensor.','','camera','Xtra Edge Pro Action Camera'],
 ['Edge','Xtra','cam','4K action camera with a 1/1.3" sensor.','','camera','Xtra Edge Action Camera'],
 ['Muse','Xtra','cam','1-inch sensor 4K vlogging camera with a gimbal.','','camera vlog','Xtra Muse Vlogging Camera']
@@ -282,18 +351,19 @@ const BR=[...new Set(P.map(p=>p[1]))];
 const chips=document.getElementById('chips');
 chips.innerHTML=`<button class="on" data-f="all">All brands</button>`+BR.map(b=>`<button data-f="${esc(b)}">${esc(b)}</button>`).join('');
 const grid=document.getElementById('grid'),qi=document.getElementById('q'),empty=document.getElementById('empty');
-const cardP=(p,i)=>{const T=TONES[i%4];const ph=PH[p[0]];return `<article class="p rv"><div class="img${ph?' ph':''}" style="background:${ph?'#fff':T[0]}">${p[4]?`<span class="views">${esc(p[4])} views</span>`:''}${ph?`<img src="img/${ph}.jpg" alt="${esc(p[1]+' '+p[0])}" loading="lazy">`:art(p[2],i)}</div><div class="body"><span class="br">${esc(p[1])}</span><h3>${esc(p[0])}</h3><p>${esc(p[3])}</p><div class="buy"><a class="btn b-blue" href="${amz(p[6])}">Amazon</a>${BRAND[p[1]]?`<a class="btn b-line" href="${BRAND[p[1]]}">${esc(p[1])}</a>`:''}</div></div></article>`};
+const cardP=(p,i)=>{const T=TONES[i%4];const ph=PH[p[1]+'|'+p[0]]||PH[p[0]];return `<article class="p rv"><div class="img${ph?' ph':''}" style="background:${ph?'#fff':T[0]}">${p[4]?`<span class="views">${esc(p[4])} views</span>`:''}${ph?`<img src="${ph.startsWith('http')?ph+'?width=600':'img/'+ph+'.jpg'}" alt="${esc(p[1]+' '+p[0])}" loading="lazy">`:art(p[2],i)}</div><div class="body"><span class="br">${esc(p[1])}</span><h3>${esc(p[0])}</h3><p>${esc(p[3])}</p><div class="buy"><a class="btn b-blue" href="${amz(p[6])}">Amazon</a>${BRAND[p[1]]?`<a class="btn b-line" href="${BRAND[p[1]]}">${esc(p[1])}</a>`:''}</div></div></article>`};
 const render=()=>{const q=qi.value.trim().toLowerCase();const list=P.map((p,i)=>[p,i]).filter(([p])=>(filt==='all'||p[1]===filt)&&(!q||p.join(' ').toLowerCase().includes(q)));
 const groups=BR.map(b=>[b,list.filter(([p])=>p[1]===b)]).filter(g=>g[1].length);
 grid.innerHTML=groups.map(([b,items])=>`<div class="bgroup"><div class="bhead"><h3>${esc(b)}</h3><span>${items.length} pick${items.length>1?'s':''}</span>${BRAND[b]?`<a href="${BRAND[b]}">Shop ${esc(b)} direct</a>`:''}</div><div class="pgrid">${items.map(([p,i])=>cardP(p,i)).join('')}</div></div>`).join('');
 empty.style.display=list.length?'none':'block';grid.querySelectorAll('.rv').forEach((el,k)=>{el.style.transitionDelay=Math.min(k%8,8)*50+'ms';ro.observe(el)})};
+const chipL=document.getElementById('chipL'),chipR=document.getElementById('chipR');const chipUp=()=>{chipL.disabled=chips.scrollLeft<4;chipR.disabled=chips.scrollLeft+chips.clientWidth>=chips.scrollWidth-4};chipL.onclick=()=>chips.scrollBy({left:-chips.clientWidth*.7});chipR.onclick=()=>chips.scrollBy({left:chips.clientWidth*.7});chips.addEventListener('scroll',chipUp,{passive:true});addEventListener('resize',chipUp);chipUp();
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;chips.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render();document.getElementById('shop').scrollIntoView({behavior:'smooth'})});
 qi.addEventListener('input',render);
 
 // Brands, tools, socials
 const LOGO={'skullcandy.com':['https://www.skullcandy.com/cdn/shop/files/skdylogosvg.svg','#0B1F2E'],'jlab.com':['logos/jlab.png','#fff'],'comfrt.com':['https://comfrt.com/fast-image/comfrt/files/Copy_of_Primary-Black.png','#fff'],'cutsclothing.com':['logos/cuts.svg','#fff'],'thefasttrackgirl.com':['https://www.google.com/s2/favicons?domain=thefasttrackgirl.com&sz=128','#fff',1]};
 const logo=x=>{const L=LOGO[x.dm];if(!L)return `<i class="lg sq" style="background:#0E96CF"><b>${esc(x.n[0])}</b></i>`;return `<i class="lg${L[2]?' sq':''}" style="background:${L[1]}"><img src="${L[0]}" alt="${esc(x.n)} logo" loading="lazy"></i>`};
-const card=x=>`<article class="card rv"><div class="tp"><span class="cat">${esc(x.c)}</span><span class="tag">${esc(x.t)}</span></div><div class="nm">${logo(x)}<h3>${esc(x.n)}</h3></div><p>${esc(x.d)}</p><a class="btn b-blue" href="${esc(x.u)}">${esc(x.b)}</a></article>`;
+const card=x=>`<a class="row rv" href="${esc(x.u)}" aria-label="${esc(x.b)}">${logo(x)}<span class="tx"><span class="n">${esc(x.n)}</span><span class="c">${esc(x.c)} · ${esc(x.t)}</span></span><span class="go">&rsaquo;</span></a>`;
 document.getElementById('brandCards').innerHTML=[
 {dm:'skullcandy.com',n:'Skullcandy',c:'Earbuds & headphones',t:'Discount link',d:'Bold-looking earbuds and headphones with big bass. A go-to for everyday listening and workouts.',u:BRAND.Skullcandy,b:'Shop Skullcandy'},
 {dm:'jlab.com',n:'JLab',c:'Earbuds, headphones & speakers',t:'Storefront',d:'Budget-friendly audio that punches way above its price. Great first earbuds or a solid backup pair.',u:BRAND.JLab,b:'Shop my JLab picks'},
