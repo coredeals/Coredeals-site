@@ -331,14 +331,7 @@ const P=[
 ['Armorite Screen Protector','ESR','phone','Tempered glass screen protector with privacy option.','','screen protector phone','ESR Armorite Screen Protector iPhone'],
 ['Mobi Fold Mouse','Logitech','tech','Foldable travel mouse with quiet clicks.','1.6M','mouse','Logitech Mobi Fold Foldable Wireless Mouse'],
 ['Pebble Mouse 2','Logitech','tech','Slim, quiet Bluetooth mouse.','','mouse','Logitech Pebble Mouse 2 M350s'],
-['MX Master 4','Logitech','tech','Ergonomic performance mouse.','','mouse','Logitech MX Master 4'],
-['Watch Screen Protector','MAGIC JOHN','tech','Ceramic Apple Watch screen protector, 2-pack.','','apple watch','MAGIC JOHN Apple Watch Ceramic Screen Protector'],
-['MagSafe Snap-On Case','MAGIC JOHN','phone','Magnetic iPhone case.','','case phone','MAGIC JOHN MagSafe Phone Case iPhone'],
-['iPhone Case','MAGIC JOHN','phone','Protective iPhone case.','','case phone','MAGIC JOHN iPhone Case'],
-['Privacy Screen Protector','MAGIC JOHN','phone','Privacy screen protector for iPhone.','','screen protector phone','MAGIC JOHN Privacy Screen Protector iPhone'],
-['Edge Pro','Xtra','cam','4K/60fps action camera with a 1/1.3" sensor.','','camera','Xtra Edge Pro Action Camera'],
-['Edge','Xtra','cam','4K action camera with a 1/1.3" sensor.','','camera','Xtra Edge Action Camera'],
-['Muse','Xtra','cam','1-inch sensor 4K vlogging camera with a gimbal.','','camera vlog','Xtra Muse Vlogging Camera']
+['MX Master 4','Logitech','tech','Ergonomic performance mouse.','','mouse','Logitech MX Master 4']
 ];
 
 // Hero art
@@ -361,14 +354,12 @@ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
 qi.addEventListener('input',render);
 
 // Brands, tools, socials
-const LOGO={'skullcandy.com':['https://www.skullcandy.com/cdn/shop/files/skdylogosvg.svg','#0B1F2E'],'jlab.com':['logos/jlab.png','#fff'],'comfrt.com':['https://comfrt.com/fast-image/comfrt/files/Copy_of_Primary-Black.png','#fff'],'cutsclothing.com':['logos/cuts.svg','#fff'],'thefasttrackgirl.com':['https://www.google.com/s2/favicons?domain=thefasttrackgirl.com&sz=128','#fff',1]};
+const LOGO={'skullcandy.com':['https://www.skullcandy.com/cdn/shop/files/skdylogosvg.svg','#0B1F2E'],'jlab.com':['logos/jlab.png','#fff'],'thefasttrackgirl.com':['https://www.google.com/s2/favicons?domain=thefasttrackgirl.com&sz=128','#fff',1]};
 const logo=x=>{const L=LOGO[x.dm];if(!L)return `<i class="lg sq" style="background:#0E96CF"><b>${esc(x.n[0])}</b></i>`;return `<i class="lg${L[2]?' sq':''}" style="background:${L[1]}"><img src="${L[0]}" alt="${esc(x.n)} logo" loading="lazy"></i>`};
 const card=x=>`<a class="row rv" href="${esc(x.u)}" aria-label="${esc(x.b)}">${logo(x)}<span class="tx"><span class="n">${esc(x.n)}</span><span class="c">${esc(x.c)} · ${esc(x.t)}</span></span><span class="go">&rsaquo;</span></a>`;
 document.getElementById('brandCards').innerHTML=[
 {dm:'skullcandy.com',n:'Skullcandy',c:'Earbuds & headphones',t:'Discount link',d:'Bold-looking earbuds and headphones with big bass. A go-to for everyday listening and workouts.',u:BRAND.Skullcandy,b:'Shop Skullcandy'},
-{dm:'jlab.com',n:'JLab',c:'Earbuds, headphones & speakers',t:'Storefront',d:'Budget-friendly audio that punches way above its price. Great first earbuds or a solid backup pair.',u:BRAND.JLab,b:'Shop my JLab picks'},
-{dm:'comfrt.com',n:'Comfrt',c:'Hoodies & loungewear',t:'Discount link',d:'Buttery soft hoodies, cozy blankets and loungewear. The stuff I live in when I’m not filming.',u:'https://comfrt.com/COREDEALS',b:'Shop Comfrt'},
-{dm:'cutsclothing.com',n:'Cuts Clothing',c:'Everyday essentials',t:'Discount link',d:'Clean, fitted basics that look put-together without trying. Easy everyday fits.',u:'https://shop.cutsclothing.com/CORY1',b:'Shop Cuts'}].map(card).join('');
+{dm:'jlab.com',n:'JLab',c:'Earbuds, headphones & speakers',t:'Storefront',d:'Budget-friendly audio that punches way above its price. Great first earbuds or a solid backup pair.',u:BRAND.JLab,b:'Shop my JLab picks'},,].map(card).join('');
 document.getElementById('toolCards').innerHTML=[
 {dm:'cutai.com',n:'CutAI',c:'AI video editor',t:'Creator tool',d:'AI editing that speeds up turning raw clips into finished posts.',u:'https://tolt.link/coredeals',b:'Try CutAI'},
 {dm:'thefasttrackgirl.com',n:'The Fast Track Clubhouse',c:'Affiliate community',t:'Community',d:'Training and community for TikTok Shop affiliates who want to grow faster.',u:'https://live.thefasttrackgirl.com/a/rk2cwylrBx/4825',b:'Join the Clubhouse'}].map(card).join('');
