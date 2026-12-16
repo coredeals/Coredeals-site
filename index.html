@@ -59,7 +59,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 </style>
 <header class="top" id="top"><div class="wrap">
   <img class="mini" src="logo.png" alt="COREDEALS">
-  <nav><a href="#approved">Top picks</a><a href="#shop">Shop</a><a class="opt" href="#brands">Brands</a><a class="opt" href="#tools">Tools</a><a href="#connect">Connect</a></nav>
+  <nav><a href="#approved">Top picks</a><a href="#rotation">Heavy Rotation</a><a href="#shop">Shop</a><a class="opt" href="#brands">Brands</a><a class="opt" href="#tools">Tools</a><a href="#connect">Connect</a></nav>
 </div></header>
 <section class="hero">
   <svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
@@ -140,6 +140,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .bt .th img{width:86%;height:86%;object-fit:contain}
 .bt b{display:block;font:700 18px Outfit,sans-serif}.bt span{color:var(--mute);font-size:13.5px}
 @media(max-width:640px){.approved{padding:56px 0 10px}.apbox{padding:42px 12px 22px;border-radius:24px;box-shadow:0 0 0 5px light-dark(#fff,#0B1F2E),0 0 0 8px var(--yel)}.apbadge{font-size:12px;padding:8px 14px;top:-20px}.approved .lede{font-size:15px}#apgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.approved .p .img::after{width:22px;height:22px;right:6px;top:6px}.btiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bt{padding:8px;gap:8px;border-radius:16px}.bt .th{width:48px;height:48px}.bt b{font-size:15px}.bt span{font-size:12px}}
+.rot{padding:56px 0 20px}
+.rot h2{text-align:center;font-size:clamp(36px,5.6vw,56px);line-height:1}
+.rot h2 em{font-style:normal;color:var(--blue)}
+.rot .lede{text-align:center;color:var(--mute);font-size:18px;margin:12px auto 4px;max-width:46ch}
+.rot .wk{display:block;width:max-content;margin:10px auto 0;background:var(--yel);color:var(--navy);font:700 13px Outfit,sans-serif;padding:6px 14px;border-radius:999px}
+.rot .p .img{position:relative}
+.rot .no{position:absolute;left:10px;top:10px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:800 16px Outfit,sans-serif;z-index:1}
+.rot .stat{position:absolute;right:10px;top:10px;background:var(--blue);color:#fff;font:700 12px Outfit,sans-serif;padding:5px 10px;border-radius:999px;z-index:1}
+.rot .p .views{display:none}
+@media(max-width:640px){.rot{padding:40px 0 10px}.rot .lede{font-size:15px}.rot .no{width:26px;height:26px;font-size:13px;left:6px;top:6px}.rot .stat{font-size:10px;padding:3px 7px;right:6px;top:6px}}
 </style>
 <section class="approved" id="approved">
   <div class="wrap">
@@ -150,6 +160,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       <div class="pgrid" id="apgrid"></div>
       <div class="apmore"><a class="btn b-yel" href="#shop">Shop by brand</a></div>
     </div>
+  </div>
+</section>
+<section class="rot" id="rotation">
+  <div class="wrap">
+    <h2 class="rv">Heavy <em>Rotation</em></h2>
+    <p class="lede rv">The 10 audio picks everyone's buying this week.</p>
+    <span class="wk">Week of Dec 9 to 15 · TikTok Shop sales</span>
+    <div class="pgrid" id="rotgrid"></div>
   </div>
 </section>
 <section class="shop" id="shop">
@@ -419,6 +437,10 @@ grid.addEventListener('click',e=>{const t=e.target.closest('.bt');if(!t)return;c
 // COREDEALS Approved: top picks spotlight (edit this list to swap picks)
 const PICKS=['Nothing|Headphone (1) Pro','Nothing|Headphone (1)','Nothing|Headphone (a)','Nothing|Ear (3a)','JBL|Live 780NC','Skullcandy|Crusher 1080 ANC','Skullcandy|Crusher 720','PopSockets|Low-Pro MagSafe Grip','Ridge|MagSafe Wallet','JBL|Go 5','SHOKZ|OpenDots 2','Skullcandy|Method 360 ANC'];
 document.getElementById('apgrid').innerHTML=PICKS.map(k=>{const i=P.findIndex(p=>p[1]+'|'+p[0]===k);return i<0?'':cardP(P[i],i)}).join('');
+
+// Heavy Rotation: this week's top 10 audio sellers (FastMoss, US, last 7 days, video sales). Update weekly.
+const ROT=[['JBL|Tune 530BT','1.1K'],['Skullcandy|Crusher Evo','1K'],['JBL|Quantum 100M2','912'],['JLab|JBuds Lux ANC','816'],['Skullcandy|Method 360 ANC','807'],['JBL|Vibe Buds','739'],['Nothing|Headphone Pro','710'],['Skullcandy|Crusher 720','665'],['SHOKZ|OpenRun Pro 2','607'],['Nothing|Buds Pro 2','430']];
+document.getElementById('rotgrid').innerHTML=ROT.map(([k,u],r)=>{const i=P.findIndex(p=>p[1]+'|'+p[0]===k);return i<0?'':cardP(P[i],i).replace('<div class="img','<div data-r class="img').replace(/(<div data-r class="img[^>]*>)/,`$1<span class="no">${r+1}</span><span class="stat">${u} sold</span>`)}).join('');
 
 // Brands, tools, socials
 const LOGO={'skullcandy.com':['https://www.skullcandy.com/cdn/shop/files/skdylogosvg.svg','#0B1F2E'],'jlab.com':['logos/jlab.png','#fff'],'ridge.com':['logos/ridge.svg','#fff'],'shokz.com':['https://www.shokz.com/cdn/shop/files/shokz-logo.png','#fff'],'nothing.tech':['https://cdn.sanity.io/media-libraries/mlnZYCoN2JXF/images/containers/38CqooTR9eOb7fKUKrLF3IAZ6dt/nothing-tech-logo-cookie-banner.png','#fff'],'marshall.com':['https://www.marshall.com/mobify/bundle/3613/static/img/global/apple-touch-icon.png','#000',1],'anker.com':['https://www.anker.com/icon.png','#fff',1],'popsockets.com':['https://www.popsockets.com/on/demandware.static/Sites-AMER-Site/-/default/dw6b92b6cd/images/favicons/favicon-196x196.png','#fff',1],'esrtech.com':['logos/esr.svg','#fff'],'thefasttrackgirl.com':['https://www.google.com/s2/favicons?domain=thefasttrackgirl.com&sz=128','#fff',1]};
