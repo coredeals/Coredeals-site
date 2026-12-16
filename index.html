@@ -59,7 +59,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 </style>
 <header class="top" id="top"><div class="wrap">
   <img class="mini" src="logo.png" alt="COREDEALS">
-  <nav><a href="#shop">Shop</a><a class="opt" href="#brands">Brands</a><a class="opt" href="#tools">Tools</a><a href="#connect">Connect</a></nav>
+  <nav><a href="#approved">Top picks</a><a href="#shop">Shop</a><a class="opt" href="#brands">Brands</a><a class="opt" href="#tools">Tools</a><a href="#connect">Connect</a></nav>
 </div></header>
 <section class="hero">
   <svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
@@ -67,7 +67,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     <div class="rv in">
       <img class="logo" src="logo.png" alt="COREDEALS Cory">
       <p>The earbuds, headphones and finds from my videos, all in one place. Tap any product to buy it on Amazon or straight from the brand.</p>
-      <div class="ctas"><a class="btn b-yel" href="#shop">Shop my picks</a><a class="btn b-wht" href="https://www.amazon.com/shop/heycory">My Amazon storefront</a></div>
+      <div class="ctas"><a class="btn b-yel" href="#approved">Shop my picks</a><a class="btn b-wht" href="https://www.amazon.com/shop/heycory">My Amazon storefront</a></div>
       <div class="stats"><div><b data-n="7500">0</b><span>product videos</span></div><div><b data-n="896">0</b><span>products featured</span></div><div><b data-n="35">0</b><span>views on one pair of earbuds</span></div></div>
     </div>
     <div class="orbit" aria-hidden="true">
@@ -120,10 +120,40 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .p .body{padding:10px 11px 12px;gap:3px}.p .br{font-size:11px}.p h3{font-size:16px}.p p{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .p .buy{flex-direction:column;gap:6px;margin-top:8px}.p .buy a{min-height:40px;font-size:13px;flex:none}.more .btn{font-size:14px}}
 </style>
+<style>
+.approved{padding:80px 0 30px}
+.apbox{position:relative;border:3px solid var(--blue);border-radius:34px;padding:52px 30px 34px;background:linear-gradient(180deg,light-dark(#EAF6FC,#10324A),var(--bg) 70%);box-shadow:0 0 0 8px light-dark(#fff,#0B1F2E),0 0 0 11px var(--yel),0 24px 60px rgba(14,150,207,.18)}
+.apbadge{position:absolute;top:-24px;left:50%;transform:translateX(-50%) rotate(-3deg);display:inline-flex;align-items:center;gap:8px;background:var(--yel);color:var(--navy);font:800 15px Outfit,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:10px 20px;border-radius:999px;border:3px solid var(--navy);white-space:nowrap;box-shadow:0 8px 20px rgba(11,31,46,.2)}
+.apbadge svg{width:18px;height:18px}
+.approved h2{text-align:center;font-size:clamp(38px,6vw,62px);line-height:1}
+.approved h2 em{font-style:normal;color:var(--blue)}
+.approved .lede{text-align:center;color:var(--mute);font-size:18px;margin:12px auto 6px;max-width:46ch}
+.approved .p{border:2px solid var(--blue)}
+.approved .p .img::after{content:'';position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--yel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1F2E' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/62% no-repeat;box-shadow:0 0 0 2px var(--navy)}
+.apmore{display:flex;justify-content:center;margin-top:26px}
+.btiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px;margin-top:24px}
+.bt{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;transition:transform .2s,border-color .2s}
+.bt:hover{transform:translateY(-3px);border-color:var(--blue)}
+.bt .th{flex:none;width:64px;height:64px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden}
+.bt .th img{width:86%;height:86%;object-fit:contain}
+.bt b{display:block;font:700 18px Outfit,sans-serif}.bt span{color:var(--mute);font-size:13.5px}
+@media(max-width:640px){.approved{padding:56px 0 10px}.apbox{padding:42px 12px 22px;border-radius:24px;box-shadow:0 0 0 5px light-dark(#fff,#0B1F2E),0 0 0 8px var(--yel)}.apbadge{font-size:12px;padding:8px 14px;top:-20px}.approved .lede{font-size:15px}.approved .p .img::after{width:22px;height:22px;right:6px;top:6px}.btiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bt{padding:8px;gap:8px;border-radius:16px}.bt .th{width:48px;height:48px}.bt b{font-size:15px}.bt span{font-size:12px}}
+</style>
+<section class="approved" id="approved">
+  <div class="wrap">
+    <div class="apbox">
+      <span class="apbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cory approved</span>
+      <h2 class="rv"><em>COREDEALS</em> Approved</h2>
+      <p class="lede rv">My top picks right now. The audio I'd buy again and actually use every day.</p>
+      <div class="pgrid" id="apgrid"></div>
+      <div class="apmore"><a class="btn b-yel" href="#shop">Shop by brand</a></div>
+    </div>
+  </div>
+</section>
 <section class="shop" id="shop">
   <div class="wrap">
     <h2 class="rv">Shop by brand</h2>
-    <p class="lede rv">The tech brands I actually rep and test on camera. Tap a brand, or search for what you need.</p>
+    <p class="lede rv">The tech brands I actually rep and test on camera. Pick a brand, or search for what you need.</p>
     <div class="bar">
       <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search a product or type (earbuds, gym, ANC)…" aria-label="Search products"></label>
       <div class="chipwrap"><button class="chipnav" id="chipL" aria-label="Scroll brands left">&lsaquo;</button><div class="chips" id="chips"></div><button class="chipnav" id="chipR" aria-label="Scroll brands right">&rsaquo;</button></div>
@@ -367,13 +397,15 @@ document.getElementById('heroIcon').innerHTML=I.bud(['#0B1F2E','#0E96CF']);
 document.querySelectorAll('.sat').forEach((s,i)=>{const n=s.dataset.i;s.innerHTML=n==='sportw'?I.sport(['#fff','#0E96CF']):I[n](i===1?['#0E96CF','#0B1F2E']:['#0B1F2E','#fff'])});
 
 // Shop
-let filt='all';
+let filt='';
 const BR=[...new Set(P.map(p=>p[1]))];
 const chips=document.getElementById('chips');
-chips.innerHTML=`<button class="on" data-f="all">All brands</button>`+BR.map(b=>`<button data-f="${esc(b)}">${esc(b)}</button>`).join('');
+chips.innerHTML=`<button data-f="all">All brands</button>`+BR.map(b=>`<button data-f="${esc(b)}">${esc(b)}</button>`).join('');
 const grid=document.getElementById('grid'),qi=document.getElementById('q'),empty=document.getElementById('empty');
 const cardP=(p,i)=>{const T=TONES[i%4];const ph=PH[p[1]+'|'+p[0]]||PH[p[0]];return `<article class="p rv"><div class="img${ph?' ph':''}" style="background:${ph?'#fff':T[0]}">${p[4]?`<span class="views">${esc(p[4])} views</span>`:''}${ph?`<img src="${ph.startsWith('https://cdn.shopify.com/')?ph+'?width=600':ph.startsWith('http')?ph:'img/'+ph+'.jpg'}" alt="${esc(p[1]+' '+p[0])}" loading="lazy">`:art(p[2],i)}</div><div class="body"><span class="br">${esc(p[1])}</span><h3>${esc(p[0])}</h3><p>${esc(p[3])}</p><div class="buy"><a class="btn b-blue" href="${amz(p[6])}">Amazon</a>${LINK[p[1]+'|'+p[0]]?`<a class="btn b-line" href="${LINK[p[1]+'|'+p[0]]}">${esc(p[1])}</a>`:BRAND[p[1]]?`<a class="btn b-line" href="${BRAND[p[1]]}">${esc(p[1])}</a>`:''}</div></div></article>`};
-const render=()=>{const q=qi.value.trim().toLowerCase();const list=P.map((p,i)=>[p,i]).filter(([p])=>(filt==='all'||p[1]===filt)&&(!q||p.join(' ').toLowerCase().includes(q)));
+const phOf=p=>{const ph=PH[p[1]+'|'+p[0]]||PH[p[0]];return ph?(ph.startsWith('https://cdn.shopify.com/')?ph+'?width=600':ph.startsWith('http')?ph:'img/'+ph+'.jpg'):''};
+const tiles=()=>`<div class="btiles">${BR.map(b=>{const its=P.filter(p=>p[1]===b);const f=its.find(phOf);return `<button class="bt rv" data-b="${esc(b)}"><span class="th">${f?`<img src="${phOf(f)}" alt="" loading="lazy">`:''}</span><span><b>${esc(b)}</b><span>${its.length} pick${its.length>1?'s':''}</span></span></button>`}).join('')}</div>`;
+const render=()=>{const q=qi.value.trim().toLowerCase();if(!filt&&!q){grid.innerHTML=tiles();empty.style.display='none';grid.querySelectorAll('.rv').forEach((el,k)=>{el.style.transitionDelay=Math.min(k%8,8)*50+'ms';ro.observe(el)});return}const list=P.map((p,i)=>[p,i]).filter(([p])=>(!filt||filt==='all'||p[1]===filt)&&(!q||p.join(' ').toLowerCase().includes(q)));
 const groups=BR.map(b=>[b,list.filter(([p])=>p[1]===b)]).filter(g=>g[1].length);
 grid.innerHTML=groups.map(([b,items])=>`<div class="bgroup"><div class="bhead"><h3>${esc(b)}</h3><span>${items.length} pick${items.length>1?'s':''}</span><div class="bl">${AMZLIST[b]?`<a href="${AMZLIST[b]}" rel="sponsored noopener" target="_blank">My ${esc(b)} list on Amazon</a>`:''}${BRAND[b]?`<a href="${BRAND[b]}">Shop ${esc(b)} direct</a>`:''}</div></div><div class="pgrid">${items.map(([p,i])=>cardP(p,i)).join('')}</div></div>`).join('');
 empty.style.display=list.length?'none':'block';grid.querySelectorAll('.rv').forEach((el,k)=>{el.style.transitionDelay=Math.min(k%8,8)*50+'ms';ro.observe(el)})};
@@ -382,6 +414,10 @@ const goBrand=()=>{const m=decodeURIComponent(location.hash).match(/^#shop\/(.+)
 window.addEventListener('hashchange',goBrand);setTimeout(goBrand,0);
 chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;chips.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render();document.getElementById('shop').scrollIntoView({behavior:'smooth'})});
 qi.addEventListener('input',render);
+grid.addEventListener('click',e=>{const t=e.target.closest('.bt');if(!t)return;const b=[...chips.querySelectorAll('button')].find(x=>x.dataset.f===t.dataset.b);if(b)b.click()});
+// COREDEALS Approved: top picks spotlight (edit this list to swap picks)
+const PICKS=['JLab|Go Pop ANC','JLab|JBuds Mini','Skullcandy|Method 360 ANC','Skullcandy|Crusher ANC 2','SHOKZ|OpenRun Pro 2','SHOKZ|OpenFit Pro','Nothing|Headphone (1)','Nothing|Ear (3)','JBL|Charge 6','Marshall|Emberton III'];
+document.getElementById('apgrid').innerHTML=PICKS.map(k=>{const i=P.findIndex(p=>p[1]+'|'+p[0]===k);return i<0?'':cardP(P[i],i)}).join('');
 
 // Brands, tools, socials
 const LOGO={'skullcandy.com':['https://www.skullcandy.com/cdn/shop/files/skdylogosvg.svg','#0B1F2E'],'jlab.com':['logos/jlab.png','#fff'],'ridge.com':['logos/ridge.svg','#fff'],'shokz.com':['https://www.shokz.com/cdn/shop/files/shokz-logo.png','#fff'],'nothing.tech':['https://cdn.sanity.io/media-libraries/mlnZYCoN2JXF/images/containers/38CqooTR9eOb7fKUKrLF3IAZ6dt/nothing-tech-logo-cookie-banner.png','#fff'],'marshall.com':['https://www.marshall.com/mobify/bundle/3613/static/img/global/apple-touch-icon.png','#000',1],'anker.com':['https://www.anker.com/icon.png','#fff',1],'popsockets.com':['https://www.popsockets.com/on/demandware.static/Sites-AMER-Site/-/default/dw6b92b6cd/images/favicons/favicon-196x196.png','#fff',1],'esrtech.com':['logos/esr.svg','#fff'],'thefasttrackgirl.com':['https://www.google.com/s2/favicons?domain=thefasttrackgirl.com&sz=128','#fff',1]};
