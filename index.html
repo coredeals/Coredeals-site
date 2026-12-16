@@ -89,7 +89,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .bar{position:sticky;top:60px;z-index:10;background:var(--bg);padding:12px 0;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid var(--line)}
 .search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:0 18px;max-width:440px}
 .search input{flex:1;border:0;background:none;color:var(--ink);font:16px Inter,sans-serif;height:46px;outline:none}
-.chipwrap{position:relative;display:flex;align-items:center;gap:6px}
+.cbar{display:flex;align-items:center;gap:12px;background:var(--blue);color:#fff;border-radius:16px;padding:8px 10px}.cbar[hidden]{display:none}.cbar b{font:700 18px Outfit,sans-serif}.cbar button{min-height:38px;padding:0 14px;border-radius:999px;border:0;background:#fff;color:var(--navy);font:700 14px Outfit,sans-serif;cursor:pointer}#grid.one .bhead h3,#grid.one .bhead>span{display:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
 .chipnav{display:none;flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 18px/1 Outfit,sans-serif;cursor:pointer;align-items:center;justify-content:center}
 .chipnav[disabled]{opacity:.3;cursor:default}
@@ -176,7 +176,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     <p class="lede rv">The tech brands I actually rep and test on camera. Pick a brand, or search for what you need.</p>
     <div class="bar">
       <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search a product or type (earbuds, gym, ANC)…" aria-label="Search products"></label>
-      <div class="chipwrap"><button class="chipnav" id="chipL" aria-label="Scroll brands left">&lsaquo;</button><div class="chips" id="chips"></div><button class="chipnav" id="chipR" aria-label="Scroll brands right">&rsaquo;</button></div>
+      <div class="cbar" id="cbar" hidden><button id="back" aria-label="Back to all brands">&lsaquo; Back</button><b id="cbname"></b></div>
     </div>
     <div id="grid"></div>
     <p class="empty" id="empty">Nothing matches that yet. Check my Amazon storefront for everything else.</p>
@@ -418,22 +418,21 @@ document.querySelectorAll('.sat').forEach((s,i)=>{const n=s.dataset.i;s.innerHTM
 // Shop
 let filt='';
 const BR=[...new Set(P.map(p=>p[1]))];
-const chips=document.getElementById('chips');
-chips.innerHTML=`<button data-f="all">All brands</button>`+BR.map(b=>`<button data-f="${esc(b)}">${esc(b)}</button>`).join('');
+const cbar=document.getElementById('cbar'),cbname=document.getElementById('cbname');
 const grid=document.getElementById('grid'),qi=document.getElementById('q'),empty=document.getElementById('empty');
 const cardP=(p,i)=>{const T=TONES[i%4];const ph=PH[p[1]+'|'+p[0]]||PH[p[0]];return `<article class="p rv"><div class="img${ph?' ph':''}" style="background:${ph?'#fff':T[0]}">${p[4]?`<span class="views">${esc(p[4])} views</span>`:''}${ph?`<img src="${ph.startsWith('https://cdn.shopify.com/')?ph+'?width=600':ph.startsWith('http')?ph:'img/'+ph+'.jpg'}" alt="${esc(p[1]+' '+p[0])}" loading="lazy">`:art(p[2],i)}</div><div class="body"><span class="br">${esc(p[1])}</span><h3>${esc(p[0])}</h3><p>${esc(p[3])}</p><div class="buy"><a class="btn b-blue" href="${ASIN[p[1]+'|'+p[0]]?'https://www.amazon.com/dp/'+ASIN[p[1]+'|'+p[0]]+'?tag='+TAG:amz(p[6])}">Amazon</a>${LINK[p[1]+'|'+p[0]]?`<a class="btn b-line" href="${LINK[p[1]+'|'+p[0]]}">${esc(p[1])}</a>`:BRAND[p[1]]?`<a class="btn b-line" href="${BRAND[p[1]]}">${esc(p[1])}</a>`:''}</div></div></article>`};
 const phOf=p=>{const ph=PH[p[1]+'|'+p[0]]||PH[p[0]];return ph?(ph.startsWith('https://cdn.shopify.com/')?ph+'?width=600':ph.startsWith('http')?ph:'img/'+ph+'.jpg'):''};
 const tiles=()=>`<div class="btiles">${BR.map(b=>{const its=P.filter(p=>p[1]===b);const f=its.find(phOf);return `<button class="bt rv" data-b="${esc(b)}"><span class="th">${f?`<img src="${phOf(f)}" alt="" loading="lazy">`:''}</span><span><b>${esc(b)}</b><span>${its.length} pick${its.length>1?'s':''}</span></span></button>`}).join('')}</div>`;
-const render=()=>{const q=qi.value.trim().toLowerCase();if(!filt&&!q){grid.innerHTML=tiles();empty.style.display='none';grid.querySelectorAll('.rv').forEach((el,k)=>{el.style.transitionDelay=Math.min(k%8,8)*50+'ms';ro.observe(el)});return}const list=P.map((p,i)=>[p,i]).filter(([p])=>(!filt||filt==='all'||p[1]===filt)&&(!q||p.join(' ').toLowerCase().includes(q)));
+const render=()=>{const q=qi.value.trim().toLowerCase();cbar.hidden=!filt;cbname.textContent=filt;grid.classList.toggle('one',!!filt);if(!filt&&!q){grid.innerHTML=tiles();empty.style.display='none';grid.querySelectorAll('.rv').forEach((el,k)=>{el.style.transitionDelay=Math.min(k%8,8)*50+'ms';ro.observe(el)});return}const list=P.map((p,i)=>[p,i]).filter(([p])=>(!filt||filt==='all'||p[1]===filt)&&(!q||p.join(' ').toLowerCase().includes(q)));
 const groups=BR.map(b=>[b,list.filter(([p])=>p[1]===b)]).filter(g=>g[1].length);
 grid.innerHTML=groups.map(([b,items])=>`<div class="bgroup"><div class="bhead"><h3>${esc(b)}</h3><span>${items.length} pick${items.length>1?'s':''}</span><div class="bl">${AMZLIST[b]?`<a href="${AMZLIST[b]}" rel="sponsored noopener" target="_blank">My ${esc(b)} list on Amazon</a>`:''}${BRAND[b]?`<a href="${BRAND[b]}">Shop ${esc(b)} direct</a>`:''}</div></div><div class="pgrid">${items.map(([p,i])=>cardP(p,i)).join('')}</div></div>`).join('');
 empty.style.display=list.length?'none':'block';grid.querySelectorAll('.rv').forEach((el,k)=>{el.style.transitionDelay=Math.min(k%8,8)*50+'ms';ro.observe(el)})};
-const chipL=document.getElementById('chipL'),chipR=document.getElementById('chipR');const chipUp=()=>{chipL.disabled=chips.scrollLeft<4;chipR.disabled=chips.scrollLeft+chips.clientWidth>=chips.scrollWidth-4};chipL.onclick=()=>chips.scrollBy({left:-chips.clientWidth*.7});chipR.onclick=()=>chips.scrollBy({left:chips.clientWidth*.7});chips.addEventListener('scroll',chipUp,{passive:true});addEventListener('resize',chipUp);chipUp();
-const goBrand=()=>{const m=decodeURIComponent(location.hash).match(/^#shop\/(.+)$/);if(!m)return;const b=[...chips.querySelectorAll('button')].find(x=>x.dataset.f===m[1]);if(b)b.click()};
+const pick=b=>{filt=b;render();document.getElementById('shop').scrollIntoView({behavior:'smooth'})};
+document.getElementById('back').onclick=()=>pick('');
+const goBrand=()=>{const m=decodeURIComponent(location.hash).match(/^#shop\/(.+)$/);if(!m)return;if(BR.includes(m[1]))pick(m[1])};
 window.addEventListener('hashchange',goBrand);setTimeout(goBrand,0);
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;chips.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render();document.getElementById('shop').scrollIntoView({behavior:'smooth'})});
 qi.addEventListener('input',render);
-grid.addEventListener('click',e=>{const t=e.target.closest('.bt');if(!t)return;const b=[...chips.querySelectorAll('button')].find(x=>x.dataset.f===t.dataset.b);if(b)b.click()});
+grid.addEventListener('click',e=>{const t=e.target.closest('.bt');if(t)pick(t.dataset.b)});
 // COREDEALS Approved: top picks spotlight (edit this list to swap picks)
 const PICKS=['Nothing|Headphone (1) Pro','Nothing|Headphone (1)','Nothing|Headphone (a)','Nothing|Ear (3a)','JBL|Live 780NC','Skullcandy|Crusher 1080 ANC','Skullcandy|Crusher 720','PopSockets|Low-Pro MagSafe Grip','Ridge|MagSafe Wallet','JBL|Go 5','SHOKZ|OpenDots 2','Skullcandy|Method 360 ANC'];
 document.getElementById('apgrid').innerHTML=PICKS.map(k=>{const i=P.findIndex(p=>p[1]+'|'+p[0]===k);return i<0?'':cardP(P[i],i)}).join('');
