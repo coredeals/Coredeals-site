@@ -146,7 +146,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     <div class="apbox">
       <span class="apbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cory approved</span>
       <h2 class="rv"><em>COREDEALS</em> Approved</h2>
-      <p class="lede rv">My top picks right now. The audio I'd buy again and actually use every day.</p>
+      <p class="lede rv">My top picks right now. The stuff I'd buy again and actually use every day.</p>
       <div class="pgrid" id="apgrid"></div>
       <div class="apmore"><a class="btn b-yel" href="#shop">Shop by brand</a></div>
     </div>
@@ -418,7 +418,7 @@ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
 qi.addEventListener('input',render);
 grid.addEventListener('click',e=>{const t=e.target.closest('.bt');if(!t)return;const b=[...chips.querySelectorAll('button')].find(x=>x.dataset.f===t.dataset.b);if(b)b.click()});
 // COREDEALS Approved: top picks spotlight (edit this list to swap picks)
-const PICKS=['JLab|Go Pop ANC','JLab|JBuds Mini','Skullcandy|Method 360 ANC','Skullcandy|Crusher ANC 2','SHOKZ|OpenRun Pro 2','SHOKZ|OpenFit Pro','Nothing|Headphone (1)','Nothing|Ear (3)','JBL|Charge 6','JBL|Flip 7','Marshall|Emberton III','Marshall|Major V'];
+const PICKS=['Nothing|Headphone (1) Pro','Nothing|Headphone (1)','Nothing|Headphone (a)','Nothing|Ear (3a)','JBL|Live 780NC','Skullcandy|Crusher 1080 ANC','Skullcandy|Crusher 720','PopSockets|Low-Pro MagSafe Grip','Ridge|MagSafe Wallet','JBL|Go 5','SHOKZ|OpenDots ONE','Skullcandy|Method 360 ANC'];
 document.getElementById('apgrid').innerHTML=PICKS.map(k=>{const i=P.findIndex(p=>p[1]+'|'+p[0]===k);return i<0?'':cardP(P[i],i)}).join('');
 
 // Brands, tools, socials
