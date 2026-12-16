@@ -129,6 +129,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .approved h2 em{font-style:normal;color:var(--blue)}
 .approved .lede{text-align:center;color:var(--mute);font-size:18px;margin:12px auto 6px;max-width:46ch}
 .approved .p{border:2px solid var(--blue)}
+#apgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:980px){#apgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .approved .p .img::after{content:'';position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;background:var(--yel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1F2E' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/62% no-repeat;box-shadow:0 0 0 2px var(--navy)}
 .apmore{display:flex;justify-content:center;margin-top:26px}
 .btiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:14px;margin-top:24px}
@@ -137,7 +139,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .bt .th{flex:none;width:64px;height:64px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden}
 .bt .th img{width:86%;height:86%;object-fit:contain}
 .bt b{display:block;font:700 18px Outfit,sans-serif}.bt span{color:var(--mute);font-size:13.5px}
-@media(max-width:640px){.approved{padding:56px 0 10px}.apbox{padding:42px 12px 22px;border-radius:24px;box-shadow:0 0 0 5px light-dark(#fff,#0B1F2E),0 0 0 8px var(--yel)}.apbadge{font-size:12px;padding:8px 14px;top:-20px}.approved .lede{font-size:15px}.approved .p .img::after{width:22px;height:22px;right:6px;top:6px}.btiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bt{padding:8px;gap:8px;border-radius:16px}.bt .th{width:48px;height:48px}.bt b{font-size:15px}.bt span{font-size:12px}}
+@media(max-width:640px){.approved{padding:56px 0 10px}.apbox{padding:42px 12px 22px;border-radius:24px;box-shadow:0 0 0 5px light-dark(#fff,#0B1F2E),0 0 0 8px var(--yel)}.apbadge{font-size:12px;padding:8px 14px;top:-20px}.approved .lede{font-size:15px}#apgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.approved .p .img::after{width:22px;height:22px;right:6px;top:6px}.btiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bt{padding:8px;gap:8px;border-radius:16px}.bt .th{width:48px;height:48px}.bt b{font-size:15px}.bt span{font-size:12px}}
 </style>
 <section class="approved" id="approved">
   <div class="wrap">
@@ -416,7 +418,7 @@ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
 qi.addEventListener('input',render);
 grid.addEventListener('click',e=>{const t=e.target.closest('.bt');if(!t)return;const b=[...chips.querySelectorAll('button')].find(x=>x.dataset.f===t.dataset.b);if(b)b.click()});
 // COREDEALS Approved: top picks spotlight (edit this list to swap picks)
-const PICKS=['JLab|Go Pop ANC','JLab|JBuds Mini','Skullcandy|Method 360 ANC','Skullcandy|Crusher ANC 2','SHOKZ|OpenRun Pro 2','SHOKZ|OpenFit Pro','Nothing|Headphone (1)','Nothing|Ear (3)','JBL|Charge 6','Marshall|Emberton III'];
+const PICKS=['JLab|Go Pop ANC','JLab|JBuds Mini','Skullcandy|Method 360 ANC','Skullcandy|Crusher ANC 2','SHOKZ|OpenRun Pro 2','SHOKZ|OpenFit Pro','Nothing|Headphone (1)','Nothing|Ear (3)','JBL|Charge 6','JBL|Flip 7','Marshall|Emberton III','Marshall|Major V'];
 document.getElementById('apgrid').innerHTML=PICKS.map(k=>{const i=P.findIndex(p=>p[1]+'|'+p[0]===k);return i<0?'':cardP(P[i],i)}).join('');
 
 // Brands, tools, socials
