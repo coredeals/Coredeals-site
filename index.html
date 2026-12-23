@@ -6,6 +6,14 @@
 <title>COREDEALS</title>
 <meta name="description" content="Cory's picks: the earbuds, headphones, speakers and finds from COREDEALS videos, with links to Amazon and partner brands.">
 <link rel="icon" href="logo.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0E96CF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="COREDEALS">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -478,5 +486,6 @@ document.querySelectorAll('[data-n]').forEach(el=>{const t=el.dataset.n,end=+t;i
 const top=document.getElementById('top');const onS=()=>top.classList.toggle('solid',scrollY>window.innerHeight*.6);addEventListener('scroll',onS,{passive:true});onS();
 }
 </script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));</script>
 </body>
 </html>

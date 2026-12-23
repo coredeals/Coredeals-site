@@ -1,0 +1,15 @@
+{
+  "name": "COREDEALS",
+  "short_name": "COREDEALS",
+  "description": "Cory's picks: earbuds, headphones, speakers and finds from COREDEALS videos.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#0E96CF",
+  "background_color": "#0E96CF",
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
