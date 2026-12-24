@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COREDEALS Media Kit · Cory</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Cory (COREDEALS): premium audio creator on TikTok Shop. Sales, top videos and 3-month brand plans.">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0E96CF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:#0E96CF;--deep:#0A6E99;--yel:#F4EB50;--navy:#0B1F2E;--bg:light-dark(#ffffff,#0B1F2E);--card:light-dark(#F3F8FB,#13293A);--ink:light-dark(#0B1F2E,#EEF5F9);--mute:light-dark(#4A5E6C,#A9BCC8);--line:light-dark(#DCE8EF,#1F3A4F)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Outfit,sans-serif;text-decoration:none;transition:transform .15s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.b-yel{background:var(--yel);color:var(--navy)}.b-wht{background:#fff;color:var(--navy)}.b-blue{background:var(--blue);color:#fff}.b-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+a:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+em{font-style:normal;color:var(--blue)}
+.eyebrow{display:inline-block;font:700 13px Outfit,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+section{padding:80px 0}
+section h2{font-size:clamp(34px,5vw,54px);margin-bottom:10px}
+.lede{color:var(--mute);font-size:18px;max-width:60ch;margin:0 0 30px}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+.top.solid{background:color-mix(in srgb,var(--blue) 92%,transparent);backdrop-filter:blur(10px);box-shadow:0 2px 20px rgba(0,0,0,.15)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;color:#fff;font:600 15px Outfit,sans-serif;gap:14px}
+.top nav{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}.top nav a{text-decoration:none;white-space:nowrap}
+.top .home{display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:#fff;color:var(--navy);padding:8px 14px;border-radius:999px;font:700 14px Outfit,sans-serif;white-space:nowrap}
+@media(max-width:700px){.top nav{display:none}}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding:100px 0 70px}
+.hero .logo{width:min(320px,70%);display:block;margin-bottom:22px}
+.hero h1{font-size:clamp(40px,6.5vw,78px);max-width:15ch}
+.hero h1 span{color:var(--yel)}
+.hero p{font-size:clamp(18px,2.2vw,22px);max-width:44ch;margin:20px 0 28px;opacity:.95}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.spark{position:absolute;right:-90px;bottom:-110px;width:460px;opacity:.1;fill:#fff;animation:spin 60s linear infinite}
+.spark2{position:absolute;left:-60px;top:80px;width:180px;opacity:.08;fill:#fff;animation:spin 45s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;font:600 14px Outfit,sans-serif}
+
+/* big numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.num{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px;position:relative;overflow:hidden}
+.num b{display:block;font:900 clamp(32px,4.4vw,50px)/1 Outfit,sans-serif;color:var(--blue)}
+.num span{display:block;margin-top:10px;color:var(--mute);font-size:15px}
+.num.hl{background:var(--navy);border-color:var(--navy);color:#fff}.num.hl b{color:var(--yel)}.num.hl span{color:#C9D8E2}
+@media(max-width:860px){.nums{grid-template-columns:repeat(2,1fr)}}
+
+/* brand bars */
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
+.bar .nm{font:700 16px Outfit,sans-serif;text-align:right}
+.bar .track{position:relative;height:38px;background:var(--card);border-radius:12px;overflow:hidden}
+.bar .fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--blue);border-radius:12px;transition:width 1.4s cubic-bezier(.2,.7,.2,1)}
+.bar.lead .fill{background:linear-gradient(90deg,var(--blue),var(--deep))}
+.bar:not(.lead) .fill{background:color-mix(in srgb,var(--blue) 45%,var(--card))}
+.bar .val{position:absolute;left:12px;top:50%;transform:translateY(-50%);font:800 15px Outfit,sans-serif;color:#fff;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.bar:not(.lead) .val{color:var(--ink);text-shadow:none}
+@media(max-width:600px){.bar{grid-template-columns:96px 1fr;gap:10px}.bar .nm{font-size:14px}}
+.note{color:var(--mute);font-size:14px;margin-top:16px}
+
+/* top videos */
+.vids{background:var(--navy);color:#fff}
+.vids .lede{color:#C9D8E2}.vids em{color:var(--yel)}.vids .eyebrow{color:var(--yel)}
+.vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(min-width:960px){.vgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.vgrid{grid-template-columns:1fr}}
+.v{background:#13293A;border:1px solid #1F3A4F;border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s,border-color .25s;cursor:default}
+.v:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.35);border-color:var(--blue)}
+.v .rk{display:flex;justify-content:space-between;align-items:center}
+.v .rk i{font:900 14px Outfit,sans-serif;font-style:normal;background:var(--yel);color:var(--navy);border-radius:999px;padding:4px 12px}
+.v .rk small{color:#A9BCC8;font-size:13px}
+.v .br{color:var(--blue);font:700 14px Outfit,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.v h3{font-size:22px}
+.v .big{font:900 clamp(36px,4vw,46px)/1 Outfit,sans-serif;color:var(--yel)}
+.v .big small{display:block;font:600 13px Inter,sans-serif;color:#A9BCC8;margin-top:6px;letter-spacing:0}
+.v dl{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:4px 0 0}
+.v dl div{background:#0B1F2E;border-radius:14px;padding:10px 12px}
+.v dt{font-size:12px;color:#A9BCC8}.v dd{margin:0;font:800 18px Outfit,sans-serif}
+.v a.watch{margin-top:auto;align-self:flex-start;font:700 14px Outfit,sans-serif;color:#fff;text-decoration:none;border-bottom:2px solid var(--yel)}
+
+/* proof */
+.proof .box{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:34px}
+@media(max-width:860px){.proof .box{grid-template-columns:1fr;padding:24px}}
+.proof h3{font-size:clamp(28px,3.6vw,40px)}
+.proof ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.proof li{display:flex;gap:10px;align-items:flex-start}.proof li b{color:var(--blue)}
+.proof li:before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 3px var(--blue)}
+.months{display:flex;align-items:flex-end;gap:6px;height:220px;padding-top:24px}
+.months div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.months i{display:block;width:100%;height:0;background:color-mix(in srgb,var(--blue) 40%,var(--card));border-radius:8px 8px 3px 3px;transition:height 1.2s cubic-bezier(.2,.7,.2,1)}
+.months i.hot{background:var(--blue)}
+.months span{font-size:11px;color:var(--mute)}
+.months b{font:700 11px Outfit,sans-serif;color:var(--ink);opacity:0;transition:opacity .4s 1s}.months.in b{opacity:1}
+
+/* audience */
+.aud{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:760px){.aud{grid-template-columns:1fr}}
+.aud .c{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.aud h3{font-size:20px;margin-bottom:14px}
+.seg{display:flex;height:40px;border-radius:12px;overflow:hidden;font:700 14px Outfit,sans-serif;color:#fff}
+.seg div{display:grid;place-items:center;width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1);white-space:nowrap;overflow:hidden}
+.ages{display:grid;gap:8px}
+.ages div{display:grid;grid-template-columns:54px 1fr 48px;gap:10px;align-items:center;font-size:14px}
+.ages i{display:block;height:14px;border-radius:7px;background:var(--blue);width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.states{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.states span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:600 14px Outfit,sans-serif}
+
+/* plan */
+.plan{background:#E8F5FB;color:var(--navy)}
+.plan .lede{color:#4A5E6C}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:40px;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{background:#fff;border:1px solid #BFE3F3;border-radius:22px;padding:22px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;right:16px;top:12px;font:900 44px/1 Outfit,sans-serif;color:#E8F5FB}
+.step small{font:700 13px Outfit,sans-serif;color:var(--blue);text-transform:uppercase;letter-spacing:.08em}
+.step h3{font-size:22px;margin:6px 0 8px}
+.step p{margin:0;color:#4A5E6C;font-size:15px}
+.pk{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:960px){.pk{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.pk{grid-template-columns:1fr}}
+.pkg{background:#fff;border:1px solid #BFE3F3;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px;transition:transform .25s,box-shadow .25s}
+.pkg:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(14,150,207,.18)}
+.pkg.star{background:var(--navy);color:#fff;border-color:var(--navy);position:relative}
+.pkg.star:after{content:"Most brands start here";position:absolute;top:-12px;left:20px;background:var(--yel);color:var(--navy);font:800 12px Outfit,sans-serif;padding:4px 10px;border-radius:999px}
+.pkg h3{font-size:20px}
+.pkg .pr{font:900 38px/1 Outfit,sans-serif;color:var(--blue)}.pkg.star .pr{color:var(--yel)}
+.pkg .pr small{font:600 14px Inter,sans-serif;color:#4A5E6C}.pkg.star .pr small{color:#C9D8E2}
+.pkg ul{margin:6px 0 0;padding-left:18px;color:#4A5E6C;font-size:14.5px}.pkg.star ul{color:#C9D8E2}
+.incl{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px}
+@media(max-width:700px){.incl{grid-template-columns:1fr}}
+.incl div{background:#fff;border:1px solid #BFE3F3;border-radius:18px;padding:16px 18px;font-size:15px}
+.incl b{display:block;font:700 16px Outfit,sans-serif;margin-bottom:2px}
+
+/* featured */
+.feat .fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:700px){.feat .fgrid{grid-template-columns:1fr}}
+.feat a.f{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;transition:transform .25s,border-color .25s}
+.feat a.f:hover{transform:translateY(-4px);border-color:var(--blue)}
+.feat a.f b{font:800 22px Outfit,sans-serif}.feat a.f span{color:var(--mute)}.feat a.f i{font-style:normal;color:var(--blue);font:700 15px Outfit,sans-serif;margin-top:auto}
+
+/* contact */
+.cta{background:var(--blue);color:#fff;text-align:center}
+.cta h2{max-width:20ch;margin:0 auto 14px}.cta p{max-width:50ch;margin:0 auto 28px;font-size:18px}
+.cta .ctas{justify-content:center}
+footer{padding:28px 0;color:var(--mute);font-size:13px;text-align:center}
+
+/* omni */
+.omni{background:var(--navy);color:#fff}
+.omni .lede{color:#C9D8E2}.omni em{color:var(--yel)}.omni .eyebrow{color:var(--yel)}
+.ch{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.ch{grid-template-columns:repeat(2,1fr)}}
+.ch div{background:#13293A;border:1px solid #1F3A4F;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:6px;transition:transform .25s,border-color .25s}
+.ch div:hover{transform:translateY(-4px);border-color:var(--yel)}
+.ch b{font:800 20px Outfit,sans-serif}.ch span{color:#C9D8E2;font-size:14.5px}
+.ch .lead{background:var(--blue);border-color:var(--blue)}.ch .lead span{color:#fff}
+.ch i{font-style:normal;font:700 12px Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--yel)}
+</style>
+</head>
+<body>
+
+<header class="top" id="top"><div class="wrap">
+  <a class="home" href="/">&larr; getcoredeals.com</a>
+  <nav><a href="#numbers">Numbers</a><a href="#videos">Top videos</a><a href="#proof">Proof</a><a href="#plan">Work with me</a><a href="#everywhere">Everywhere</a><a href="#featured">The site</a></nav>
+</div></header>
+
+<section class="hero">
+  <svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+  <svg class="spark2" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
+  <div class="wrap">
+    <div class="rv in">
+      <img class="logo" src="/logo.png" alt="COREDEALS Cory">
+      <span class="eyebrow" style="color:var(--yel)">Media kit · 2027</span>
+      <h1>I don't just post your audio. <span>I sell it.</span></h1>
+      <p>I'm Cory, the tech guy behind COREDEALS on TikTok Shop. Earbuds, headphones and speakers I actually test, posted every day to buyers who are ready to check out.</p>
+      <div class="ctas"><a class="btn b-yel" href="#videos">See what my videos sold</a><a class="btn b-wht" href="mailto:coredeals@hvcmgmt.com?subject=Brand%20partnership%20with%20COREDEALS">Work with me</a></div>
+      <div class="badges"><span>TikTok Shop Ruby creator (Nov 2026)</span><span>Tech Pro</span><span>Promotion score 4.9 / 5</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="numbers">
+  <div class="wrap">
+    <span class="eyebrow rv">The numbers</span>
+    <h2 class="rv">Over <em>$1M</em> in sales from my videos</h2>
+    <p class="lede rv">Every number here is official TikTok Shop data for @coredeals.</p>
+    <div class="nums">
+      <div class="num hl rv"><b data-n="1024835" data-f="$">$0</b><span>sales driven, all time</span></div>
+      <div class="num rv"><b data-n="831843" data-f="$">$0</b><span>sales in the last 12 months</span></div>
+      <div class="num rv"><b data-n="24790">0</b><span>items sold in the last 12 months</span></div>
+      <div class="num rv"><b data-n="424">0</b><span>videos posted in the last 30 days</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="brands" style="padding-top:20px">
+  <div class="wrap">
+    <span class="eyebrow rv">Sales by brand</span>
+    <h2 class="rv">Brands I've <em>moved</em></h2>
+    <p class="lede rv">Sales from my videos in the last 12 months, by brand.</p>
+    <div class="bars" id="bars"></div>
+    <p class="note">TikTok Shop sales (GMV) from my @coredeals videos, LIVEs and product cards, Dec 2025 to Dec 2026. Nothing and CMF by Nothing are combined.</p>
+  </div>
+</section>
+
+<section class="vids" id="videos">
+  <div class="wrap">
+    <span class="eyebrow rv">Top videos</span>
+    <h2 class="rv">One video. <em>$103,347</em> in sales.</h2>
+    <p class="lede rv">My best videos keep selling for months after they post. These are lifetime sales TikTok credits to each video.</p>
+    <div class="vgrid" id="vgrid"></div>
+  </div>
+</section>
+
+<section class="proof" id="proof">
+  <div class="wrap">
+    <div class="box rv">
+      <div>
+        <span class="eyebrow">Case study</span>
+        <h3>Skullcandy: <em>$203,056</em> in sales since Sept 2025</h3>
+        <ul>
+          <li><span><b>223 videos</b> brought in about <b>$911 each</b></span></li>
+          <li><span>Sales up <b>232%</b> in the last 6 months compared with the 6 months before</span></li>
+          <li><span><b>$46.67</b> in sales for every 1,000 views, across 4.3M views</span></li>
+          <li><span>Best day: <b>$3,622</b> on Aug 1, 2026</span></li>
+          <li><span>Best sellers: Push 720 Open (474 sold), Method 360 ANC (423), Method 540 ANC (378)</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="months" id="months" aria-label="Skullcandy sales by month in 2026"></div>
+        <p class="note" style="text-align:center">Skullcandy sales from my videos by month, 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="audience" style="padding-top:10px">
+  <div class="wrap">
+    <span class="eyebrow rv">Who's watching</span>
+    <h2 class="rv">An audience that <em>buys</em></h2>
+    <p class="lede rv">15.2K followers, and 99% of my sales come from video. The average buyer spends about $45.</p>
+    <div class="aud">
+      <div class="c rv"><h3>Gender</h3><div class="seg" id="gender"></div></div>
+      <div class="c rv"><h3>Age</h3><div class="ages" id="ages"></div></div>
+    </div>
+    <div class="states rv"><span>Top states:</span><span>Texas</span><span>California</span><span>Florida</span><span>New York</span><span>Illinois</span></div>
+  </div>
+</section>
+
+<section class="plan" id="plan">
+  <div class="wrap">
+    <span class="eyebrow rv">Work with me</span>
+    <h2 class="rv">Three months to find your <em>winners</em></h2>
+    <p class="lede rv">One or two videos is a coin flip. Social works by testing different hooks, formats and styles, then doubling down on what sells. That's why every partnership starts with a 3-month plan and grows into a monthly retainer.</p>
+    <div class="steps">
+      <div class="step rv"><small>Month 1</small><h3>Test</h3><p>A different hook on every video, across several formats and styles.</p></div>
+      <div class="step rv"><small>Month 2</small><h3>Tweak</h3><p>We look at what sold and rework the hooks and angles that worked.</p></div>
+      <div class="step rv"><small>Month 3</small><h3>Scale</h3><p>More of the winners, with ad codes ready if you want to push them.</p></div>
+      <div class="step rv"><small>Month 4 on</small><h3>Retainer</h3><p>A steady monthly plan, so your product stays in front of buyers.</p></div>
+    </div>
+    <div class="pk">
+      <div class="pkg rv"><h3>Starter</h3><div class="pr">$1,500</div><ul><li>5 videos in 1 month</li><li>5 different hooks</li><li>The minimum I take on</li></ul></div>
+      <div class="pkg rv"><h3>3-month light</h3><div class="pr">$4,200 <small>total</small></div><ul><li>15 videos, 5 a month</li><li>$1,400 a month</li></ul></div>
+      <div class="pkg star rv"><h3>3-month standard</h3><div class="pr">$7,500 <small>total</small></div><ul><li>30 videos, 10 a month</li><li>$2,500 a month</li><li>Rolls into a retainer</li></ul></div>
+      <div class="pkg rv"><h3>3-month full</h3><div class="pr">$12,000 <small>total</small></div><ul><li>60 videos, 20 a month</li><li>$4,000 a month</li><li>Rolls into a retainer</li></ul></div>
+    </div>
+    <div class="incl">
+      <div class="rv"><b>Every plan includes</b>A new hook on every video, one round of revisions per video, a monthly check-in on what sold, reposts to YouTube, Instagram and Pinterest, and a feature on getcoredeals.com.</div>
+      <div class="rv"><b>Commission on top</b>Flat fee for my time, plus 15% or more commission on the sales the videos drive.</div>
+      <div class="rv"><b>Add-ons</b>Spark Ads or whitelisting codes, paid usage rights, raw footage, category exclusivity and rush posting are available.</div>
+      <div class="rv"><b>Not offered</b>Single videos, or free-product-only deals.</div>
+    </div>
+  </div>
+</section>
+
+<section class="omni" id="everywhere">
+  <div class="wrap">
+    <span class="eyebrow rv">All-inclusive</span>
+    <h2 class="rv">Not just TikTok. <em>Everywhere I post.</em></h2>
+    <p class="lede rv">TikTok Shop is where the sales happen. Every partnership also puts your product on my other channels and on my own shopping site, so buyers find you wherever they are.</p>
+    <div class="ch">
+      <div class="lead rv"><i>Where it sells</i><b>TikTok Shop</b><span>Daily videos with your product linked, to an audience that has bought over $1M through me.</span></div>
+      <div class="lead rv"><i>Where they shop</i><b>getcoredeals.com</b><span>Your brand tile and product cards with your links, so shoppers can buy direct from you or wherever they like.</span></div>
+      <div class="rv"><i>Video</i><b>YouTube Shorts</b><span>Your videos repurposed on @Coredeals.</span></div>
+      <div class="rv"><i>Social</i><b>Instagram</b><span>Reels on @cd_cory.</span></div>
+      <div class="rv"><i>Search</i><b>Pinterest</b><span>Pins with shop links on @getcoredeals, which keep getting found long after they post.</span></div>
+      <div class="rv"><i>Top picks</i><b>Featured spot</b><span>Your product in my top picks on the site during your plan.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="feat" id="featured">
+  <div class="wrap">
+    <span class="eyebrow rv">On my site</span>
+    <h2 class="rv">Where your brand would <em>show up</em></h2>
+    <p class="lede rv">Partner brands also live on my site, getcoredeals.com, where my audience goes to shop my picks.</p>
+    <div class="fgrid">
+      <a class="f rv" href="/#approved"><b>COREDEALS Approved</b><span>My "best for" pick in every category: best earbuds, best gym headphones, best speaker and more.</span><i>See the picks &rarr;</i></a>
+      <a class="f rv" href="/#brands"><b>Brands I rep</b><span>Partner brand tiles with your discount or link built in.</span><i>See the brand tiles &rarr;</i></a>
+      <a class="f rv" href="/#shop"><b>Shop by brand</b><span>Your full product lineup with buy buttons, searchable by type.</span><i>Open the shop &rarr;</i></a>
+      <a class="f rv" href="/#rotation"><b>Heavy Rotation</b><span>The week's top-selling audio picks, updated every week.</span><i>See this week &rarr;</i></a>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <div class="wrap">
+    <h2 class="rv">Let's find what sells for your brand</h2>
+    <p class="rv">Email me to set up a 3-month plan. I'll reply with dates and a content plan built around your products.</p>
+    <div class="ctas rv"><a class="btn b-yel" href="mailto:coredeals@hvcmgmt.com?subject=Brand%20partnership%20with%20COREDEALS">coredeals@hvcmgmt.com</a><a class="btn b-wht" href="https://www.tiktok.com/@coredeals">@coredeals on TikTok</a><a class="btn b-line" href="/">Back to getcoredeals.com</a></div>
+  </div>
+</section>
+
+<footer>Sales, views and audience figures are official TikTok Shop data for @coredeals, read through TESS on Dec 24, 2026. Video sales are lifetime totals credited to each video.</footer>
+
+<script>
+const BRANDS=[['JLab',305427],['Skullcandy',191035],['Nothing + CMF',58988],['Shokz',47108],['PopSockets',13727],['ESR',13057],['Ridge',12774],['Portland Gear',9417]];
+const VIDS=[
+ {br:'JLab',t:'JLab earbuds video',gmv:103347,items:3840,posted:'Nov 14, 2025'},
+ {br:'Skullcandy',t:'Push 720 Open Ear Earbuds',gmv:37107,items:391,views:'1.7M',posted:'Jul 17, 2026',url:'https://www.tiktok.com/@coredeals/video/7663061680569535774'},
+ {br:'JLab',t:'JLab earbuds video',gmv:27043,items:1000,posted:'Feb 27, 2026'},
+ {br:'JLab',t:'JLab earbuds video',gmv:20205,items:852,posted:'Nov 8, 2025'},
+ {br:'Skullcandy',t:'Method 540 ANC',gmv:15182,items:135,views:'293K',posted:'Jul 17, 2026',url:'https://www.tiktok.com/@coredeals/video/7663397423246626078'},
+ {br:'Skullcandy',t:'Crusher 540 headphones, now in pink',gmv:13945,items:121,views:'1M',posted:'May 31, 2026',url:'https://www.tiktok.com/@coredeals/video/7645953725420424479'}];
+const SKULL=[['Jan',3800],['Feb',8400],['Mar',5600],['Apr',2300],['May',2300],['Jun',21300],['Jul',34200],['Aug',44700],['Sep',22200],['Oct',13000],['Nov',19600],['Dec',11700]];
+const GENDER=[['Female',63.1,'var(--blue)'],['Male',30.9,'var(--deep)'],['Not set',5.9,'#7FA4B8']];
+const AGES=[['18-24',16.5],['25-34',33.8],['35-44',26.8],['45-54',15.7],['55+',7.2]];
+const usd=v=>'$'+Math.round(v).toLocaleString('en-US');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const max=BRANDS[0][1];
+document.getElementById('bars').innerHTML=BRANDS.map(([n,v],i)=>`<div class="bar ${i<2?'lead':''}"><span class="nm">${n}</span><div class="track"><div class="fill" data-w="${Math.max(6,v/max*100)}"></div><span class="val">${usd(v)}</span></div></div>`).join('');
+document.getElementById('vgrid').innerHTML=VIDS.map((v,i)=>`<article class="v rv"><div class="rk"><i>#${i+1}</i><small>Posted ${v.posted}</small></div><span class="br">${v.br}</span><h3>${v.t}</h3><div class="big">${usd(v.gmv)}<small>in sales from this one video</small></div><dl><div><dt>Items sold</dt><dd>${v.items.toLocaleString('en-US')}</dd></div><div><dt>${v.views?'Views':'Per item'}</dt><dd>${v.views||usd(v.gmv/v.items)}</dd></div></dl>${v.url?`<a class="watch" href="${v.url}" target="_blank" rel="noopener">Watch on TikTok</a>`:''}</article>`).join('');
+const sm=Math.max(...SKULL.map(r=>r[1]));
+document.getElementById('months').innerHTML=SKULL.map(([m,v])=>`<div><b>${v>=10000?'$'+(v/1000).toFixed(0)+'K':''}</b><i class="${v===sm?'hot':''}" data-h="${v/sm*100}"></i><span>${m}</span></div>`).join('');
+document.getElementById('gender').innerHTML=GENDER.map(([n,v,c])=>`<div style="background:${c}" data-w="${v}">${v>15?n+' '+v+'%':''}</div>`).join('');
+document.getElementById('ages').innerHTML=AGES.map(([a,v])=>`<div><span>${a}</span><i data-w="${v/33.8*100}"></i><b>${v}%</b></div>`).join('');
+
+const grow=root=>{root.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');root.querySelectorAll('[data-h]').forEach(e=>e.style.height=e.dataset.h+'%');root.classList.add('in')};
+const count=el=>{const end=+el.dataset.n,pre=el.dataset.f||'';const f=v=>pre+Math.round(v).toLocaleString('en-US');if(reduce){el.textContent=f(end);return}const t0=performance.now();const tick=now=>{const k=Math.min(1,(now-t0)/1800);el.textContent=f(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;if(t.classList.contains('rv'))t.classList.add('in');if(t.dataset.n)count(t);if(t.dataset.grow!==undefined)grow(t);io.unobserve(t)}),{threshold:.15});
+document.querySelectorAll('.rv,[data-n]').forEach(e=>io.observe(e));
+['bars','months','gender','ages'].forEach(id=>{const e=document.getElementById(id);e.dataset.grow='';io.observe(e)});
+const top=document.getElementById('top');addEventListener('scroll',()=>top.classList.toggle('solid',scrollY>40),{passive:true});
+</script>
+</body>
+</html>
