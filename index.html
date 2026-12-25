@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>COREDEALS</title>
-<meta name="description" content="Cory's picks: the earbuds, headphones, speakers and finds from COREDEALS videos, with links to Amazon and partner brands.">
+<meta name="description" content="Cory's picks: the earbuds, headphones, speakers and finds from COREDEALS videos, with links to Amazon and brand stores.">
 <link rel="icon" href="logo.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -67,7 +67,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 </style>
 <header class="top" id="top"><div class="wrap">
   <img class="mini" src="logo.png" alt="COREDEALS">
-  <nav><a href="#approved">Top picks</a><a href="#rotation">Heavy Rotation</a><a href="#shop">Shop</a><a class="opt" href="#brands">Brands</a><a class="opt" href="#tools">Tools</a><a href="#connect">Connect</a></nav>
+  <nav><a href="#approved">Top picks</a><a href="#rotation">Heavy Rotation</a><a href="#shop">Shop</a><a class="opt" href="#brands">Brands</a><a class="opt" href="#tools">Tools</a><a href="#connect">Connect</a><a class="mk" href="/mediakit/">Media kit</a></nav>
 </div></header>
 <section class="hero">
   <svg class="spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C53 35 65 47 100 50C65 53 53 65 50 100C47 65 35 53 0 50C35 47 47 35 50 0Z"/></svg>
@@ -184,7 +184,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <section class="shop" id="shop">
   <div class="wrap">
     <h2 class="rv">Shop by brand</h2>
-    <p class="lede rv">The tech brands I actually rep and test on camera. Pick a brand, or search for what you need.</p>
+    <p class="lede rv">The tech brands I actually use and test on camera. Pick a brand, or search for what you need.</p>
     <div class="bar">
       <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search a product or type (earbuds, gym, ANC)…" aria-label="Search products"></label>
       <div class="cbar" id="cbar" hidden><button id="back" aria-label="Back to all brands">&lsaquo; Back</button><b id="cbname"></b></div>
@@ -223,8 +223,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 </style>
 <section class="sec slim brands" id="brands">
   <div class="wrap">
-    <h2 class="rv">Brands I rep</h2>
-    <p class="lede rv">My partner brands. Some tiles have my code or discount already applied, and the rest open my Amazon list for that brand.</p>
+    <h2 class="rv">Brands I feature</h2>
+    <p class="lede rv">The brands you'll see in my videos. Some tiles have my discount link built in, and the rest open my Amazon list for that brand.</p>
     <div class="rows" id="brandCards"></div>
   </div>
 </section>
@@ -247,7 +247,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .soc a:hover{background:rgba(255,255,255,.24)}
 .soc b{font:700 20px Outfit,sans-serif}
 .soc span{opacity:.9;font-size:15px}
-.mail{margin-top:22px}
+.mail{margin-top:22px}.mkbtn{margin-top:14px}
+nav a.mk{background:var(--yel);color:var(--navy)!important;border-radius:999px;padding:6px 12px}
 @media(max-width:640px){.sec,.conn{padding:46px 0}}.mail b{color:var(--yel)}
 footer{background:var(--navy);color:#9FB3C1;font-size:13px;padding:22px 0}
 </style>
@@ -256,6 +257,7 @@ footer{background:var(--navy);color:#9FB3C1;font-size:13px;padding:22px 0}
     <h2 class="rv">Follow along</h2>
     <div class="soc" id="soc"></div>
     <p class="mail">Brand partnerships: <b>coredeals@hvcmgmt.com</b></p>
+    <a class="btn b-yel mkbtn" href="/mediakit/">See my media kit &rarr;</a>
   </div>
 </section>
 <footer><div class="wrap">Some links on this page are affiliate links. I may earn a commission if you buy through them, at no extra cost to you. As an Amazon Associate I earn from qualifying purchases. Prices and availability are set by the retailer.</div></footer>
@@ -264,7 +266,7 @@ footer{background:var(--navy);color:#9FB3C1;font-size:13px;padding:22px 0}
 {
 const TAG='getcoredeals-20';
 const BRAND={JLab:'https://www.jlab.com/COREDEALS',Skullcandy:'https://skullcandy.sjv.io/c/6510586/2744801/31426'};
-// AFFILIATE LINKS: paste each brand's link between the quotes. A filled link goes on that brand's Brands I rep tile and as a brand button on every one of its product cards. Empty = the tile opens that brand's products on this site.
+// AFFILIATE LINKS: paste each brand's link between the quotes. A filled link goes on that brand's Brands I feature tile and as a brand button on every one of its product cards. Empty = the tile opens that brand's products on this site.
 // AMAZON IDEA LISTS: one per brand from Cory's storefront. A filled link adds a "My <brand> list on Amazon" link at the top of that brand's section.
 const AMZLIST={Bose:'https://amzn.to/4uiKrX9',Apple:'https://amzn.to/4kwELEv',Skullcandy:'https://amzn.to/4jVNnUS',JLab:'https://amzn.to/4jFW6eY',Anker:'https://amzn.to/4CYbquX',SHOKZ:'https://amzn.to/4keQHeU',JBL:'https://amzn.to/3VyPS7n',Ridge:'https://amzn.to/4jJzPeN',Nothing:'https://amzn.to/4CYN7wH',Marshall:'https://amzn.to/49UVDj6',PopSockets:'https://amzn.to/4AjXN6w',ESR:'https://amzn.to/4tS5bo9'};
 const AFF={Ridge:'https://ridge.euka.to/cdcory15843',SHOKZ:'https://shokzsingaporepteltd.pxf.io/c/6510586/2826546/32610',Nothing:'',Marshall:'',Anker:'https://anker.pxf.io/c/6510586/1543954/18023',PopSockets:'',ESR:'https://waymeetlimited.sjv.io/c/6510586/2866148/33346'};
