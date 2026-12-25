@@ -176,7 +176,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <section class="rot" id="rotation">
   <div class="wrap">
     <h2 class="rv">Heavy <em>Rotation</em></h2>
-    <p class="lede rv">The 10 audio picks everyone's buying this week.</p>
+    <p class="lede rv">The 8 audio picks everyone's buying this week.</p>
     <span class="wk">Week of Dec 9 to 15 · TikTok Shop sales</span>
     <div class="pgrid" id="rotgrid"></div>
   </div>
@@ -456,8 +456,8 @@ grid.addEventListener('click',e=>{const t=e.target.closest('.bt');if(t)pick(t.da
 const BEST=[['Best overall headphones','Nothing|Headphone (1) Pro'],['Gym headphones','Skullcandy|Crusher 540 Active'],['Noise-canceling headphones','Nothing|Headphone (1) Pro'],['Budget headphones','JLab|JBuds Lux ANC'],['Best overall earbuds','Nothing|Ear (3)'],['Gym earbuds','Skullcandy|Method 360 ANC'],['Open-ear earbuds','SHOKZ|OpenDots 2'],['Budget earbuds','Nothing|Buds Pro 2'],['Portable speaker','JBL|Go 5'],['Mid-size speaker','JBL|Flip 7'],['Party speaker','JBL|Charge 6'],['Phone accessory','PopSockets|Low-Pro MagSafe Grip']];
 document.getElementById('apgrid').innerHTML=BEST.map(([l,k])=>{const i=P.findIndex(p=>p[1]+'|'+p[0]===k);return i<0?'':cardP(P[i],i).replace('<article class="p rv">',`<article class="p rv"><div class="bf">${esc(l)}</div>`)}).join('');
 
-// Heavy Rotation: this week's top 10 audio sellers (FastMoss, US, last 7 days, video sales). Update weekly.
-const ROT=[['JBL|Tune 530BT','1.1K'],['Skullcandy|Crusher Evo','1K'],['JBL|Quantum 100M2','912'],['JLab|JBuds Lux ANC','816'],['Skullcandy|Method 360 ANC','807'],['JBL|Vibe Buds','739'],['Nothing|Headphone Pro','710'],['Skullcandy|Crusher 720','665'],['SHOKZ|OpenRun Pro 2','607'],['Nothing|Buds Pro 2','430']];
+// Heavy Rotation: this week's top 8 audio sellers (FastMoss, US, last 7 days, video sales). Update weekly. Last pull Dec 25, 2026.
+const ROT=[['Skullcandy|Crusher 720','893'],['Skullcandy|Crusher Evo','798'],['JBL|Tune 530BT','750'],['JLab|JBuds Lux ANC','688'],['JLab|Rewind 2','688'],['Skullcandy|Method 360 ANC','650'],['Nothing|Buds 2a','573'],['JBL|Vibe Buds','511']];
 document.getElementById('rotgrid').innerHTML=ROT.map(([k,u],r)=>{const i=P.findIndex(p=>p[1]+'|'+p[0]===k);return i<0?'':cardP(P[i],i).replace('<div class="img','<div data-r class="img').replace(/(<div data-r class="img[^>]*>)/,`$1<span class="no">${r+1}</span>`).replace(/(<\/h3>)/,`$1<span class="sold">${u} units sold last 7 days</span>`)}).join('');
 
 // Brands, tools, socials
