@@ -26,6 +26,9 @@ video#src{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .top{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;display:flex;align-items:center;gap:8px;z-index:5}
 .brand{font-weight:700;font-size:17px;letter-spacing:.2px;text-shadow:0 1px 4px rgba(0,0,0,.6);margin-right:auto}
 .brand b{color:var(--yel)}
+#fdot{display:inline-block;margin-left:8px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:9px;background:rgba(255,255,255,.25);vertical-align:middle;visibility:hidden}
+#fdot.show{visibility:visible}
+#fdot.lock{background:var(--yel);color:#0b2430}
 .ic{width:44px;height:44px;border-radius:22px;background:var(--glass);display:grid;place-items:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .ic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ic.on{background:var(--blue)}
@@ -95,7 +98,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 <video id="src" playsinline muted autoplay></video>
 
 <div class="top">
-  <div class="brand">Cory<b>✦</b> Cam</div>
+  <div class="brand">Cory<b>✦</b> Cam<span id="fdot">Face</span></div>
   <button class="ic" id="bTimer" aria-label="Countdown timer"><span class="lbl" id="tLbl">Off</span></button>
   <button class="ic" id="bSliders" aria-label="Show or hide sliders"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
   <button class="ic" id="bFlip" aria-label="Switch camera"><svg viewBox="0 0 24 24"><path d="M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4"/></svg></button>
@@ -116,10 +119,11 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
 <div id="settings" role="dialog" aria-label="Settings">
   <h2>Settings</h2>
+  <div class="opt"><span>Face tracking</span><div class="seg" id="sT"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
   <div class="opt"><span>Video quality</span><div class="seg" id="sQ"><button data-v="720">720p</button><button data-v="1080">1080p</button></div></div>
   <div class="opt"><span>Saved front-camera video</span><div class="seg" id="sM"><button data-v="0">True view</button><button data-v="1">Mirrored</button></div></div>
   <div class="opt"><span>Mic noise reduction</span><div class="seg" id="sN"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
-  <p class="small">True view keeps product labels readable in the saved video. The preview always looks like a mirror.</p>
+  <p class="small">Face tracking keeps the smoothing on your skin and leaves your eyes, brows, lips and hair sharp. Turn it off if your phone lags.  product labels readable in the saved video. The preview always looks like a mirror.</p>
   <button class="big" id="sDone" style="margin-top:12px">Done</button>
 </div>
 
@@ -152,23 +156,23 @@ if (IN_CLAUDE) { try { downloadsP = window.claude.use('downloads'); } catch (e) 
 
 // ---------- settings ----------
 const SLIDERS = [
-  {k:'red', name:'Redness', def:60},
-  {k:'smooth', name:'Smooth', def:45},
-  {k:'bright', name:'Brighten', def:15, min:-50, max:50},
+  {k:'smooth', name:'Smooth', def:40},
+  {k:'red', name:'Redness', def:0},
+  {k:'bright', name:'Brighten', def:0, min:-50, max:50},
   {k:'warm', name:'Warmth', def:0, min:-50, max:50},
-  {k:'glow', name:'Glow', def:10},
+  {k:'glow', name:'Glow', def:0},
 ];
 const PRESETS = [
-  {n:'Natural', v:{red:45,smooth:30,bright:10,warm:0,glow:5}},
-  {n:'Calm red', v:{red:80,smooth:40,bright:12,warm:4,glow:10}},
+  {n:'Natural', v:{red:0,smooth:40,bright:0,warm:0,glow:0}},
+  {n:'Calm red', v:{red:60,smooth:40,bright:0,warm:0,glow:0}},
   {n:'Studio', v:{red:65,smooth:60,bright:18,warm:6,glow:20}},
   {n:'Max', v:{red:100,smooth:85,bright:22,warm:8,glow:30}},
   {n:'Off', v:{red:0,smooth:0,bright:0,warm:0,glow:0}},
 ];
-const KEY = 'corycam.v1';
-let S = {facing:'user', q:1080, mirrorSave:0, nr:1, timer:0, panel:1, preset:'Calm red'};
+const KEY = 'corycam.v2';
+let S = {facing:'user', q:1080, mirrorSave:0, nr:1, timer:0, panel:1, preset:'Natural', track:1};
 SLIDERS.forEach(s => S[s.k] = s.def);
-Object.assign(S, PRESETS[1].v);
+Object.assign(S, PRESETS[0].v);
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -197,7 +201,8 @@ paintSliders();
 
 // settings sheet
 function paintSeg(id, val) { $(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v == val)); }
-function paintSettings() { paintSeg('sQ', S.q); paintSeg('sM', S.mirrorSave); paintSeg('sN', S.nr); }
+function paintSettings() { paintSeg('sQ', S.q); paintSeg('sM', S.mirrorSave); paintSeg('sN', S.nr); paintSeg('sT', S.track); }
+$('sT').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.track = +b.dataset.v; persist(); paintSettings(); if (S.track) loadTracker(); paintDot(); };
 $('bSet').onclick = () => { paintSettings(); $('settings').classList.add('open'); };
 $('sDone').onclick = () => $('settings').classList.remove('open');
 $('sQ').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.q = +b.dataset.v; persist(); paintSettings(); sizeCanvas(); };
@@ -212,7 +217,9 @@ varying vec2 v;
 uniform sampler2D t;
 uniform vec4 crop;      // xy offset, zw scale in source uv
 uniform vec2 px;        // one source pixel in uv
-uniform float mir, smooth_, red, bright, warm, glow, bypass;
+uniform float mir, smooth_, red, bright, warm, glow, bypass, track;
+uniform sampler2D fm;   // face mask: r = face area, g = eyes, brows, lips
+uniform vec2 fpx;
 vec3 ycc(vec3 c){float y=dot(c,vec3(.299,.587,.114));return vec3(y,(c.b-y)*.564+.5,(c.r-y)*.713+.5);}
 vec3 rgb(vec3 q){float cb=q.y-.5,cr=q.z-.5;return vec3(q.x+1.403*cr,q.x-.344*cb-.714*cr,q.x+1.773*cb);}
 float skin(vec3 q){
@@ -228,6 +235,13 @@ void main(){
   if(bypass>.5){gl_FragColor=vec4(c,1.);return;}
   vec3 q0=ycc(c);
   float m=skin(q0);
+  float mS=m, mR=m;
+  if(track>.5){
+    vec2 f=texture2D(fm,uv).rg*.4+texture2D(fm,uv+vec2(fpx.x,0.)).rg*.15+texture2D(fm,uv-vec2(fpx.x,0.)).rg*.15+texture2D(fm,uv+vec2(0.,fpx.y)).rg*.15+texture2D(fm,uv-vec2(0.,fpx.y)).rg*.15;
+    float keep=1.-clamp(f.g,0.,1.);
+    mS=mix(m,1.,.5)*f.r*keep;
+    mR=m*keep;
+  }
   vec3 sum=c; float ws=1.;
   float rad=2.+9.*smooth_;
   for(int i=0;i<20;i++){
@@ -240,24 +254,27 @@ void main(){
     sum+=s*w; ws+=w;
   }
   vec3 sm=sum/ws;
-  vec3 col=mix(c,sm,m*smooth_*.92);
+  vec3 col=mix(c,sm,mS*smooth_*.92);
+  // keep pores and fine texture: add back the 1px detail the blur removed
+  vec3 near=(texture2D(t,uv+vec2(px.x,0.)).rgb+texture2D(t,uv-vec2(px.x,0.)).rgb+texture2D(t,uv+vec2(0.,px.y)).rgb+texture2D(t,uv-vec2(0.,px.y)).rgb)*.25;
+  col+=(c-near)*mS*smooth_*.75;
   vec3 q=ycc(col);
   // even out blotchy red using the smoothed chroma, then pull red down toward a calm skin tone
   float crS=ycc(sm).z;
-  q.z=mix(q.z,min(q.z,crS),m*red);
+  q.z=mix(q.z,min(q.z,crS),mR*red);
   float ex=max(q.z-.553,0.);
-  q.z-=ex*m*red*.85;
-  q.y+=ex*m*red*.18;
+  q.z-=ex*mR*red*.85;
+  q.y+=ex*mR*red*.18;
   col=rgb(q);
   // glow: soft light bloom on skin
-  col=mix(col,1.-(1.-col)*(1.-sm*.35),glow*.5*(.4+.6*m));
+  col=mix(col,1.-(1.-col)*(1.-sm*.35),glow*.5*(.4+.6*mS));
   // brighten as a gentle lift that protects highlights
   col=clamp(col,0.,1.);
   col=bright>=0.?pow(col,vec3(1.-bright*.45)):col*(1.+bright*.6);
   col.r+=warm*.07; col.g+=warm*.015; col.b-=warm*.07;
   gl_FragColor=vec4(clamp(col,0.,1.),1.);
 }`;
-let prog, U = {}, tex;
+let prog, U = {}, tex, ftex;
 function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
 function initGL() {
   prog = gl.createProgram();
@@ -268,13 +285,21 @@ function initGL() {
   const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
   const a = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-  ['t','crop','px','mir','smooth_','red','bright','warm','glow','bypass'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+  ['t','crop','px','mir','smooth_','red','bright','warm','glow','bypass','track','fm','fpx'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
   tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.uniform1i(U.t, 0);
+  ftex = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, ftex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0,0,0,255]));
+  gl.uniform1i(U.fm, 1);
+  gl.activeTexture(gl.TEXTURE0);
 }
 function sizeCanvas() {
   const w = S.q === 720 ? 720 : 1080, h = S.q === 720 ? 1280 : 1920;
@@ -300,6 +325,8 @@ function draw() {
   const vw = TEST ? tcv.width : vid.videoWidth, vh = TEST ? tcv.height : vid.videoHeight, ta = cv.width / cv.height, va = vw / vh;
   let sx = 1, sy = 1;
   if (va > ta) sx = ta / va; else sy = va / ta;
+  const tracking = !TEST && trackFrame(vw, vh);
+  gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, srcEl);
   gl.uniform4f(U.crop, (1 - sx) / 2, (1 - sy) / 2, sx, sy);
@@ -311,7 +338,82 @@ function draw() {
   gl.uniform1f(U.warm, S.warm / 100);
   gl.uniform1f(U.glow, S.glow / 100);
   gl.uniform1f(U.bypass, bypass ? 1 : 0);
+  gl.uniform1f(U.track, tracking ? 1 : 0);
+  if (fmc) gl.uniform2f(U.fpx, 1.5 / fmc.width, 1.5 / fmc.height);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+// ---------- face tracking (MediaPipe Face Landmarker, files served next to this page) ----------
+const OVAL = [10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
+const FEATS = [
+  {p:[263,249,390,373,374,380,381,382,362,398,384,385,386,387,388,466], w:.028}, // eye
+  {p:[33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246], w:.028},    // eye
+  {p:[300,293,334,296,336,285,295,282,283,276], w:.012},                          // brow
+  {p:[70,63,105,66,107,55,65,52,53,46], w:.012},                                  // brow
+  {p:[61,146,91,181,84,17,314,405,321,375,291,409,270,269,267,0,37,39,40,185], w:.014}, // lips
+];
+let tracker = null, trackState = 'off', lastDet = 0, lastFace = 0, detMs = 0, detEvery = 66, fmc = null, fctx = null, smoothLm = null, slowWarned = false;
+function paintDot() {
+  const d = $('fdot');
+  d.classList.toggle('show', !!S.track && trackState !== 'failed' && trackState !== 'off');
+  d.classList.toggle('lock', !!S.track && performance.now() - lastFace < 700);
+  d.textContent = trackState === 'loading' ? 'Face\u2026' : 'Face';
+}
+async function loadTracker() {
+  if (tracker || trackState === 'loading' || TEST) return;
+  trackState = 'loading'; paintDot();
+  try {
+    const base = new URL('mp/', location.href).href;
+    const {FilesetResolver, FaceLandmarker} = await import(base + 'vision_bundle.js');
+    const fs = await FilesetResolver.forVisionTasks(base + 'wasm');
+    const opts = d => ({baseOptions: {modelAssetPath: base + 'face_landmarker.task', delegate: d}, runningMode: 'VIDEO', numFaces: 1, minFaceDetectionConfidence: .5, minTrackingConfidence: .5});
+    try { tracker = await FaceLandmarker.createFromOptions(fs, opts('GPU')); }
+    catch (e) { tracker = await FaceLandmarker.createFromOptions(fs, opts('CPU')); }
+    trackState = 'ready';
+  } catch (e) {
+    trackState = 'failed'; tracker = null;
+    toast('Face tracking couldn\u2019t load here, so the filter covers the whole picture', 4000);
+  }
+  paintDot();
+}
+function drawMask(lm, vw, vh) {
+  const W = 192, H = Math.max(1, Math.round(W * vh / vw));
+  if (!fmc) { fmc = document.createElement('canvas'); fctx = fmc.getContext('2d'); }
+  if (fmc.width !== W || fmc.height !== H) { fmc.width = W; fmc.height = H; }
+  const x = fctx, pt = i => [lm[i].x * W, lm[i].y * H];
+  const poly = ids => { x.beginPath(); ids.forEach((i, k) => { const [a, b] = pt(i); k ? x.lineTo(a, b) : x.moveTo(a, b); }); x.closePath(); };
+  x.globalCompositeOperation = 'source-over';
+  x.fillStyle = '#000'; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#f00'; poly(OVAL); x.fill();
+  x.globalCompositeOperation = 'lighter';
+  x.fillStyle = x.strokeStyle = '#0f0'; x.lineJoin = 'round';
+  FEATS.forEach(f => { poly(f.p); x.fill(); x.lineWidth = f.w * W; x.stroke(); });
+  x.globalCompositeOperation = 'source-over';
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, ftex);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, fmc);
+  gl.activeTexture(gl.TEXTURE0);
+}
+function trackFrame(vw, vh) {
+  if (!S.track || !tracker) return false;
+  const now = performance.now();
+  if (now - lastDet >= detEvery) {
+    lastDet = now;
+    try {
+      const t = performance.now();
+      const r = tracker.detectForVideo(vid, now);
+      const ms = performance.now() - t;
+      detMs = detMs ? detMs * .85 + ms * .15 : ms;
+      if (detMs > 90) { S.track = 0; persist(); lastFace = 0; toast('Face tracking was slowing your phone, so I turned it off. You can turn it back on in Settings.', 4500); paintDot(); return false; }
+      detEvery = detMs > 45 ? 150 : 66;
+      const lm = r && r.faceLandmarks && r.faceLandmarks[0];
+      if (lm) {
+        if (!smoothLm || now - lastFace > 500) smoothLm = lm.map(p => ({x: p.x, y: p.y}));
+        else lm.forEach((p, i) => { smoothLm[i].x += (p.x - smoothLm[i].x) * .6; smoothLm[i].y += (p.y - smoothLm[i].y) * .6; });
+        drawMask(smoothLm, vw, vh); lastFace = now;
+      }
+    } catch (e) {}
+    paintDot();
+  }
+  return now - lastFace < 700;
 }
 function loop() {
   draw();
@@ -363,6 +465,7 @@ $('gStart').onclick = async () => {
     $('gate').classList.add('hide');
     if (!started) { started = true; loop(); }
     keepAwake();
+    if (S.track) loadTracker();
   } catch (e) { $('msg').textContent = explain(e); }
 };
 $('bFlip').onclick = async () => {
