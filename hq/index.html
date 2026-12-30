@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Core HQ</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0E96CF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Core HQ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Yellowtail&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#0E96CF;color:#fff;font:16px/1.5 Outfit,system-ui,sans-serif;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+.box{width:100%;max-width:380px;text-align:center}
+.logo{font-family:Yellowtail,cursive;font-size:56px;line-height:1}
+.logo b{color:#F4EB50;font-family:Outfit;font-size:30px;vertical-align:super}
+h1{font-size:34px;line-height:1.05;margin:10px 0 6px;font-weight:800}
+p{margin:0 0 20px;opacity:.92}
+input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border-radius:14px;border:0;margin-bottom:10px;color:#0b2230;background:#fff}
+input:focus{outline:3px solid #F4EB50}
+button,.go{display:block;width:100%;font:inherit;font-weight:800;font-size:18px;padding:16px;border-radius:14px;border:0;background:#F4EB50;color:#0b2230;cursor:pointer;text-decoration:none;min-height:54px}
+button:focus-visible,.go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.err{color:#F4EB50;font-weight:600;min-height:24px;margin-top:8px}
+.link{background:none;color:#fff;font-weight:600;font-size:14px;text-decoration:underline;padding:12px;margin-top:14px;min-height:44px}
+ul{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;text-align:left}
+li{background:rgba(255,255,255,.14);border-radius:14px;padding:12px;font-size:14px}
+li b{display:block;font-size:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="logo">Cory<b>✦</b></div>
+  <h1>Core HQ</h1>
+
+  <form id="setup" hidden>
+    <p>Set a password for Core HQ on this phone.</p>
+    <input id="p1" type="password" autocomplete="new-password" placeholder="New password" aria-label="New password">
+    <input id="p2" type="password" autocomplete="new-password" placeholder="Type it again" aria-label="Type it again">
+    <button type="submit">Save password</button>
+    <div class="err" id="e1"></div>
+  </form>
+
+  <form id="lock" hidden>
+    <p>Enter your password.</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password">
+    <button type="submit">Unlock</button>
+    <div class="err" id="e2"></div>
+    <button type="button" class="link" id="forgot">Forgot it? Reset on this phone</button>
+  </form>
+
+  <div id="home" hidden>
+    <p>Your day: what to film, samples, reposts and your $1M goal.</p>
+    <a class="go" href="https://claude.ai/artifact/ETqkpZa7yx175HWqsDFm3t" target="_blank" rel="noopener">Open my day</a>
+    <ul>
+      <li><b>Today</b>Goal tracker and what to film</li>
+      <li><b>Samples</b>Due dates and FastMoss calls</li>
+      <li><b>Retarget</b>What sold, to repost</li>
+      <li><b>To-do</b>Do now, next and later</li>
+    </ul>
+    <button type="button" class="link" id="lockbtn">Lock</button>
+  </div>
+</div>
+<script>
+{
+const KEY='corehq-pass',SES='corehq-open',$=id=>document.getElementById(id);
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function hash(pw,salt){
+  const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:150000,hash:'SHA-256'},k,256));
+}
+function show(v){for(const id of ['setup','lock','home'])$(id).hidden=id!==v;const f=$(v).querySelector('input');if(f)f.focus()}
+function start(){
+  const saved=get(KEY);
+  if(!saved)return show('setup');
+  try{if(sessionStorage.getItem(SES)==='1')return show('home')}catch{}
+  show('lock');
+}
+$('setup').addEventListener('submit',async e=>{
+  e.preventDefault();const a=$('p1').value,b=$('p2').value;
+  if(a.length<4){$('e1').textContent='Use at least 4 characters.';return}
+  if(a!==b){$('e1').textContent="Those don't match. Try again.";return}
+  const salt=hex(crypto.getRandomValues(new Uint8Array(16)));
+  put(KEY,JSON.stringify({salt,h:await hash(a,salt)}));
+  $('p1').value=$('p2').value='';try{sessionStorage.setItem(SES,'1')}catch{}
+  show('home');
+});
+$('lock').addEventListener('submit',async e=>{
+  e.preventDefault();let s;try{s=JSON.parse(get(KEY))}catch{}
+  if(!s)return show('setup');
+  if(await hash($('pw').value,s.salt)===s.h){$('pw').value='';$('e2').textContent='';try{sessionStorage.setItem(SES,'1')}catch{}show('home')}
+  else{$('e2').textContent="That's not it. Try again.";$('pw').select()}
+});
+$('forgot').onclick=()=>{try{localStorage.removeItem(KEY);sessionStorage.removeItem(SES)}catch{}show('setup')};
+$('lockbtn').onclick=()=>{try{sessionStorage.removeItem(SES)}catch{}show('lock')};
+start();
+}
+</script>
+</body>
+</html>
